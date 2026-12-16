@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>にゃんこ娘と借金管理＆完済シミュレーター</title>
+  <title>猫娘と借金管理＆完済シミュレーター</title>
   <!-- 緑背景の￥マーク（ファビコン・スマホホーム画面用） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316a34a'/><text x='50' y='72' font-family='sans-serif' font-size='64' font-weight='bold' fill='white' text-anchor='middle'>¥</text></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316a34a'/><text x='50' y='72' font-family='sans-serif' font-size='64' font-weight='bold' fill='white' text-anchor='middle'>¥</text></svg>" />
@@ -37,7 +37,7 @@
     };
   </script>
 </head>
-<body class="bg-amber-50/40 text-slate-800 antialiased min-h-screen pb-20">
+<body class="bg-slate-100/80 text-slate-800 antialiased min-h-screen pb-20">
   <!-- トップヘッダー -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
@@ -50,12 +50,12 @@
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight flex items-center gap-1.5">
             <span>借金管理＆完済シミュレーター</span>
           </h1>
-          <p class="text-[11px] text-emerald-300">日割り利息リアルタイム計算・最大10社対応だにゃ！</p>
+          <p class="text-[11px] text-emerald-300">日割り利息リアルタイム計算・最大10社対応</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
         <span id="saveIndicator" class="text-xs text-emerald-400 bg-emerald-950/60 border border-emerald-700/50 px-2.5 py-1 rounded-full hidden sm:inline-block">
-          自動保存したにゃ
+          自動保存済み
         </span>
         <button onclick="openBackupModal()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
@@ -66,44 +66,35 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
-    <!-- 擬人化猫娘の応援メッセージバナー -->
-    <section class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-amber-200/80 flex items-center gap-3.5">
-      <!-- 擬人化女の子猫キャラSVG（リボン＆猫耳・ツインテール風） -->
-      <div class="w-13 h-13 sm:w-15 sm:h-15 shrink-0 bg-amber-100 rounded-2xl flex items-center justify-center p-1 border border-amber-200">
-        <svg viewBox="0 0 100 100" class="w-full h-full">
-          <!-- 後ろ髪 -->
-          <path d="M22,42 Q15,68 24,88 L76,88 Q85,68 78,42 Z" fill="#d97706" />
-          <!-- 猫耳 -->
-          <polygon points="22,36 16,10 42,24" fill="#f59e0b" />
-          <polygon points="78,36 84,10 58,24" fill="#f59e0b" />
-          <polygon points="24,33 20,15 38,25" fill="#fbcfe8" />
-          <polygon points="76,33 80,15 62,25" fill="#fbcfe8" />
-          <!-- 顔 -->
-          <ellipse cx="50" cy="54" rx="28" ry="26" fill="#fef3c7" />
-          <!-- 前髪＆ぱっつん -->
-          <path d="M23,48 Q32,26 50,27 Q68,26 77,48 Q66,38 56,45 L50,37 L44,45 Q34,38 23,48 Z" fill="#f59e0b" />
-          <!-- 瞳 -->
-          <circle cx="39" cy="54" r="4.5" fill="#1e293b" />
-          <circle cx="61" cy="54" r="4.5" fill="#1e293b" />
-          <circle cx="40.5" cy="52" r="1.7" fill="#ffffff" />
-          <circle cx="62.5" cy="52" r="1.7" fill="#ffffff" />
-          <!-- ほっぺ -->
-          <ellipse cx="31" cy="61" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65" />
-          <ellipse cx="69" cy="61" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.65" />
-          <!-- 猫口 -->
-          <path d="M45,63 Q47.5,66.5 50,62.5 Q52.5,66.5 55,63" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" />
-          <!-- リボン -->
-          <polygon points="42,79 50,83 42,87" fill="#10b981" />
-          <polygon points="58,79 50,83 58,87" fill="#10b981" />
-          <circle cx="50" cy="83" r="3" fill="#34d399" />
-        </svg>
+    <!-- 大人セクシー系・擬人化猫娘パートナーバナー（3キャラ切替対応） -->
+    <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-slate-700/80 flex flex-col sm:flex-row items-center gap-4">
+      <!-- 選択中の猫娘SVGアバター枠 -->
+      <div id="catHeroAvatarBox" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-slate-950/80 border border-amber-400/40 flex items-center justify-center p-1.5 shadow-inner overflow-hidden">
+        <!-- JSで選択キャラのSVGを描画 -->
       </div>
-      <div class="flex-1 min-w-0">
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">家計サポーター猫娘・ミケ</span>
+      <div class="flex-1 min-w-0 text-center sm:text-left space-y-2">
+        <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="catHeroBadge" class="text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">
+              黒猫秘書・クロエ
+            </span>
+            <span id="catHeroRole" class="text-[11px] text-slate-400">クール＆色っぽ参謀</span>
+          </div>
+          <!-- 3キャラ切り替えボタン -->
+          <div class="inline-flex bg-slate-950/70 p-1 rounded-xl border border-slate-700/70 text-[11px]">
+            <button type="button" id="btnCharChloe" onclick="switchCatPersona('chloe')" class="px-2.5 py-1 rounded-lg font-bold transition">
+              クロエ
+            </button>
+            <button type="button" id="btnCharRouge" onclick="switchCatPersona('rouge')" class="px-2.5 py-1 rounded-lg font-bold transition">
+              ルージュ
+            </button>
+            <button type="button" id="btnCharSerena" onclick="switchCatPersona('serena')" class="px-2.5 py-1 rounded-lg font-bold transition">
+              セレナ
+            </button>
+          </div>
         </div>
-        <p id="catGreetingMessage" class="text-xs sm:text-sm font-bold text-slate-700 mt-1 leading-snug">
-          今日も数字をチェックしててえらいにゃ！アタシと一緒に完済ゴールを目指すにゃん🐾
+        <p id="catGreetingMessage" class="text-xs sm:text-sm font-medium text-slate-100 leading-relaxed">
+          ふふっ、今日も数字をチェックしに来たの？ちゃんと手綱を握って、一緒に完済までスマートに進めましょうねにゃ♪
         </p>
       </div>
     </section>
@@ -129,7 +120,7 @@
       <!-- 1日あたりの利息 / 月間返済額 -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">1日あたりの利息だにゃ</span>
+          <span class="text-xs font-semibold text-slate-500">1日あたりの利息</span>
           <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-100">日割り単価</span>
         </div>
         <div class="mt-2 flex items-baseline gap-1">
@@ -145,7 +136,7 @@
       <!-- 完済予定日 -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">完済予定の目安にゃ</span>
+          <span class="text-xs font-semibold text-slate-500">完済予定の目安</span>
           <span id="summaryActiveCountBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">0社計算中</span>
         </div>
         <div class="mt-2">
@@ -161,14 +152,14 @@
       <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-sm relative overflow-hidden">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-emerald-100">ギャンブル我慢・守った資金</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">ナイス我慢にゃ</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">ナイス我慢</span>
         </div>
         <div class="mt-2 flex items-baseline gap-1">
           <span id="summaryNoGambleTotal" class="text-2xl font-bold tracking-tight">0</span>
           <span class="text-xs font-semibold text-emerald-100">円</span>
         </div>
         <div class="mt-1.5 text-[11px] text-emerald-100 truncate" id="summaryNoGambleImpact">
-          我慢した記録を追加するにゃ！
+          我慢した記録を追加しよう！
         </div>
       </div>
     </section>
@@ -177,7 +168,7 @@
     <div id="globalWarningBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm flex items-start gap-3">
       <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
       <div>
-        <p class="font-bold">返済額が足りてないところがあるにゃ！</p>
+        <p class="font-bold">返済額が足りてないところがあるわよ！</p>
         <p id="globalWarningText" class="text-xs mt-0.5 text-rose-700"></p>
       </div>
     </div>
@@ -189,13 +180,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-1.5">
-              <span>各社ごとの残高推移シミュレーションだにゃ</span>
+              <span>各社ごとの残高推移シミュレーション</span>
             </h2>
-            <p class="text-xs text-slate-500">借入先ごとの色分けで、減っていく様子がひと目でわかるにゃ！</p>
+            <p class="text-xs text-slate-500">借入先ごとの色分けで、減っていく様子がひと目でわかるわよ</p>
           </div>
           <label class="inline-flex items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl cursor-pointer select-none">
             <input type="checkbox" id="simulateApplySavedCheckbox" onchange="recalculateAll()" class="rounded text-emerald-600 focus:ring-emerald-500" />
-            <span>我慢資金を繰り上げ返済に使った場合を見るにゃ</span>
+            <span>我慢資金を繰り上げ返済に使った場合を見る</span>
           </label>
         </div>
         <div class="relative w-full h-64 sm:h-72">
@@ -206,14 +197,14 @@
       <!-- 借入先別シェア（ドーナツグラフ） -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col">
         <div class="mb-3">
-          <h2 class="text-sm sm:text-base font-bold text-slate-800">借入先別の残高割合にゃ</h2>
-          <p class="text-xs text-slate-500">今の元本＋経過利息の内訳だにゃ</p>
+          <h2 class="text-sm sm:text-base font-bold text-slate-800">借入先別の残高割合</h2>
+          <p class="text-xs text-slate-500">今の元本＋経過利息の内訳</p>
         </div>
         <div class="relative w-full h-56 flex-1 flex items-center justify-center">
           <canvas id="breakdownChart"></canvas>
         </div>
         <div id="breakdownEmptyState" class="hidden text-center text-xs text-slate-400 py-8">
-          借入データはまだないにゃ〜
+          借入データはまだないわね
         </div>
       </div>
     </section>
@@ -222,34 +213,21 @@
     <section aria-label="借入先リスト" class="space-y-3.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <!-- 擬人化クール系黒猫娘ミニアイコン -->
-          <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center shrink-0 p-1">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <path d="M24,42 Q18,68 26,86 L74,86 Q82,68 76,42 Z" fill="#1e293b" />
-              <polygon points="24,38 18,12 44,26" fill="#334155" />
-              <polygon points="76,38 82,12 56,26" fill="#334155" />
-              <polygon points="26,35 22,17 40,27" fill="#f472b6" />
-              <polygon points="74,35 78,17 60,27" fill="#f472b6" />
-              <ellipse cx="50" cy="55" rx="27" ry="25" fill="#334155" />
-              <path d="M24,48 Q34,28 50,29 Q66,28 76,48 Q65,40 55,46 L50,39 L45,46 Q35,40 24,48 Z" fill="#1e293b" />
-              <circle cx="39" cy="55" r="4.2" fill="#facc15" />
-              <circle cx="61" cy="55" r="4.2" fill="#facc15" />
-              <circle cx="39" cy="55" r="1.8" fill="#0f172a" />
-              <circle cx="61" cy="55" r="1.8" fill="#0f172a" />
-              <path d="M46,64 Q48,66.5 50,63.5 Q52,66.5 54,64" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round" />
-            </svg>
+          <!-- 小悪魔ルージュのミニアイコン -->
+          <div id="lenderSectionCatIcon" class="w-11 h-11 rounded-xl bg-slate-900 border border-rose-400/40 flex items-center justify-center shrink-0 p-1 overflow-hidden">
+            <!-- JS描画 -->
           </div>
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
               <span>借入先一覧（最大10社）</span>
               <span id="slotCounterText" class="text-xs font-semibold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">0 / 10社</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">追加借入や返済があったら「+ 追加借入 / 修正」や「- 返済反映」を押すにゃ！</p>
+            <p class="text-xs text-slate-500 mt-0.5">追加借入や返済があったら「+ 追加借入 / 修正」や「- 返済反映」で更新してね</p>
           </div>
         </div>
         <button id="addLenderBtn" onclick="addLenderSlot()" class="bg-green-600 hover:bg-green-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-          <span>借入先を追加するにゃ</span>
+          <span>借入先を追加する</span>
         </button>
       </div>
 
@@ -263,33 +241,15 @@
     <section aria-label="ギャンブル我慢資金トラッカー" class="bg-white rounded-2xl shadow-sm border-2 border-emerald-500/40 overflow-hidden">
       <div class="bg-emerald-50/80 border-b border-emerald-100 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <!-- 擬人化しろねこ娘アイコン（笑顔＆緑リボン） -->
-          <div class="w-12 h-12 rounded-xl bg-white border border-emerald-200 flex items-center justify-center shadow-sm shrink-0 p-1">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <path d="M23,44 Q18,68 26,86 L74,86 Q82,68 77,44 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-              <polygon points="22,38 16,12 42,26" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-              <polygon points="78,38 84,12 58,26" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-              <polygon points="24,35 20,17 38,27" fill="#fbcfe8" />
-              <polygon points="76,35 80,17 62,27" fill="#fbcfe8" />
-              <ellipse cx="50" cy="55" rx="28" ry="26" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-              <path d="M23,48 Q33,29 50,30 Q67,29 77,48 Q66,40 56,46 L50,39 L44,46 Q34,40 23,48 Z" fill="#e2e8f0" />
-              <!-- にっこり目 -->
-              <path d="M34,54 Q39,49 44,54" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M56,54 Q61,49 66,54" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" />
-              <ellipse cx="31" cy="60" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.7" />
-              <ellipse cx="69" cy="60" rx="4.5" ry="2.5" fill="#fb7185" opacity="0.7" />
-              <path d="M45,63 Q47.5,66.5 50,62.5 Q52.5,66.5 55,63" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" />
-              <!-- 緑リボン -->
-              <polygon points="41,79 50,83 41,87" fill="#16a34a" />
-              <polygon points="59,79 50,83 59,87" fill="#16a34a" />
-              <circle cx="50" cy="83" r="3.2" fill="#facc15" />
-            </svg>
+          <!-- お姉さん猫娘セレナのミニアイコン -->
+          <div id="trackerSectionCatIcon" class="w-12 h-12 rounded-xl bg-slate-900 border border-emerald-400/50 flex items-center justify-center shadow-sm shrink-0 p-1 overflow-hidden">
+            <!-- JS描画 -->
           </div>
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-base sm:text-lg font-bold text-emerald-950">ギャンブルしなかった資金（我慢貯金）</h2>
             </div>
-            <p class="text-xs text-emerald-700">行かなかった・使わなかった金額を記録するにゃ！我慢できたキミ、最高にかっこいいにゃん🐾</p>
+            <p class="text-xs text-emerald-700">誘惑に勝って守ったお金を記録しましょう。我慢できたあなた、素敵よにゃん♡</p>
           </div>
         </div>
         <div class="text-right">
@@ -302,25 +262,25 @@
         <!-- 左側：入力＆クイックボタン -->
         <div class="lg:col-span-6 space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-2">ワンタップで我慢金額を追加するにゃ</label>
+            <label class="block text-xs font-bold text-slate-600 mb-2">ワンタップで我慢金額を追加</label>
             <div class="grid grid-cols-4 gap-2">
-              <button onclick="quickAddNoGamble(1000, '我慢できたにゃ（1,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
+              <button onclick="quickAddNoGamble(1000, '我慢できた！（1,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
                 +1,000円
               </button>
-              <button onclick="quickAddNoGamble(5000, '我慢できたにゃ（5,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
+              <button onclick="quickAddNoGamble(5000, '我慢できた！（5,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
                 +5,000円
               </button>
-              <button onclick="quickAddNoGamble(10000, '我慢できたにゃ（10,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
+              <button onclick="quickAddNoGamble(10000, '我慢できた！（10,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
                 +1万円
               </button>
-              <button onclick="quickAddNoGamble(30000, '大勝利の我慢にゃ！（30,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
+              <button onclick="quickAddNoGamble(30000, '大勝利の我慢！（30,000円）')" class="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm rounded-xl border border-emerald-200 transition">
                 +3万円
               </button>
             </div>
           </div>
 
           <form onsubmit="handleCustomNoGambleSubmit(event)" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
-            <div class="text-xs font-bold text-slate-700">手入力で記録するにゃ</div>
+            <div class="text-xs font-bold text-slate-700">手入力で記録する</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] text-slate-500 mb-1">金額（円）</label>
@@ -328,21 +288,21 @@
               </div>
               <div>
                 <label class="block text-[11px] text-slate-500 mb-1">メモ（任意）</label>
-                <input type="text" id="customNoGambleMemo" placeholder="例: 週末パチンコ行かず我慢！" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input type="text" id="customNoGambleMemo" placeholder="例: 週末行かずに我慢！" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
             <button type="submit" class="w-full py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition">
-              我慢した資金を記録するにゃ！
+              我慢した資金を記録する
             </button>
           </form>
 
           <!-- モチベーション分析ボックス -->
-          <div class="bg-emerald-900 text-white rounded-xl p-4 space-y-1.5">
-            <div class="text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
-              <span>🐾 ミケの繰り上げ返済インパクト試算</span>
+          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-1.5 border border-slate-700">
+            <div id="simBoxTitle" class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+              <span>🐾 クロエの繰り上げ返済インパクト試算</span>
             </div>
-            <p id="noGambleSimulationText" class="text-sm font-medium leading-relaxed">
-              我慢した資金が貯まると、借金完済をどれだけ短縮できるかアタシが自動計算するにゃ！
+            <p id="noGambleSimulationText" class="text-sm font-medium leading-relaxed text-slate-100">
+              我慢した資金が貯まると、借金完済をどれだけ短縮できるか自動計算するわよ。
             </p>
           </div>
         </div>
@@ -365,7 +325,7 @@
   <div id="balanceAdjustModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 id="adjustModalTitle" class="text-base font-bold text-slate-800">残高の更新だにゃ（追加借入・返済）</h3>
+        <h3 id="adjustModalTitle" class="text-base font-bold text-slate-800">残高の更新（追加借入・返済）</h3>
         <button onclick="closeAdjustModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
       </div>
       <div class="space-y-3">
@@ -385,7 +345,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">どっちの操作をするかにゃ？</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">操作を選択</label>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" id="modeBorrowBtn" onclick="setAdjustMode('borrow')" class="py-2 px-2 text-xs font-bold rounded-xl border transition">
               + 追加借入
@@ -401,21 +361,21 @@
 
         <div>
           <label id="adjustAmountLabel" class="block text-xs font-bold text-slate-600 mb-1">金額（円）</label>
-          <input type="number" id="adjustAmountInput" min="0" step="1" placeholder="金額を入力するにゃ" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="number" id="adjustAmountInput" min="0" step="1" placeholder="金額を入力" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <label class="flex items-start gap-2 text-xs text-slate-600 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100 cursor-pointer">
           <input type="checkbox" id="adjustResetDateCheckbox" checked class="mt-0.5 rounded text-emerald-600" />
-          <span>計算基準日を<strong>本日（<span id="adjustTodayStr"></span>）</strong>に更新するにゃ<br><span class="text-[11px] text-slate-500">※追加借入や返済を行った日にリセットすると日割り計算が正確になるにゃ！</span></span>
+          <span>計算基準日を<strong>本日（<span id="adjustTodayStr"></span>）</strong>に更新する<br><span class="text-[11px] text-slate-500">※追加借入や返済を行った日にリセットすると日割り計算が正確になります</span></span>
         </label>
       </div>
 
       <div class="flex gap-2 pt-2">
         <button onclick="closeAdjustModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl transition">
-          やめるにゃ
+          キャンセル
         </button>
         <button onclick="applyBalanceAdjustment()" class="flex-1 py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition">
-          確定して反映するにゃ！
+          確定して反映する
         </button>
       </div>
     </div>
@@ -425,24 +385,24 @@
   <div id="backupModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-bold text-slate-800">データのバックアップと復元だにゃ</h3>
+        <h3 class="text-base font-bold text-slate-800">データのバックアップと復元</h3>
         <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        入力データはお使いのブラウザ内に自動保存されてるにゃ。機種変更やキャッシュ消去に備えてJSONテキストでバックアップできるにゃん！
+        入力データはお使いのブラウザ内に自動保存されます。機種変更やキャッシュ消去に備えてJSONテキストでバックアップできます。
       </p>
       <div class="space-y-2">
         <button onclick="exportJsonData()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">
-          今のデータをコピーするにゃ
+          今のデータをコピーする
         </button>
-        <textarea id="backupTextarea" rows="4" placeholder="ここにバックアップデータを貼り付けて復元できるにゃ" class="w-full p-2.5 text-xs font-mono border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        <textarea id="backupTextarea" rows="4" placeholder="ここにバックアップデータを貼り付けて復元できます" class="w-full p-2.5 text-xs font-mono border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
         <button onclick="importJsonData()" class="w-full py-2.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition">
-          貼り付けたデータから復元するにゃ
+          貼り付けたデータから復元する
         </button>
       </div>
       <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
         <button onclick="loadSampleData()" class="text-xs text-emerald-600 hover:underline font-medium">
-          サンプルデータを読み込むにゃ
+          サンプルデータを読み込む
         </button>
         <button onclick="closeBackupModal()" class="text-xs text-slate-500 hover:text-slate-800 font-medium px-3 py-1.5">
           閉じる
@@ -452,12 +412,154 @@
   </div>
 
   <!-- トースト通知 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-1.5">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-1.5 border border-slate-700">
     <span>🐾</span>
-    <span id="toastText">保存したにゃ！</span>
+    <span id="toastText">保存しました</span>
   </div>
 
   <script>
+    // =========================================================================
+    // 大人セクシー系・擬人化猫娘キャラクター定義（SVG＆セリフ）
+    // =========================================================================
+    const CAT_PERSONAS = {
+      chloe: {
+        name: 'クロエ',
+        badge: '黒猫秘書・クロエ',
+        role: 'クール＆色っぽ参謀',
+        borderColor: 'border-amber-400/40',
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <!-- 艶やかな黒髪ロング -->
+            <path d="M18,38 Q12,68 20,96 L80,96 Q88,68 82,38 Z" fill="#0f172a" />
+            <!-- 黒猫耳 -->
+            <polygon points="22,36 15,8 43,23" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+            <polygon points="78,36 85,8 57,23" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+            <polygon points="25,33 20,14 39,24" fill="#be185d" opacity="0.75" />
+            <polygon points="75,33 80,14 61,24" fill="#be185d" opacity="0.75" />
+            <!-- 首＆デコルテ・オフショルダー -->
+            <rect x="43" y="72" width="14" height="14" fill="#fde6d8" />
+            <path d="M22,96 Q32,82 50,85 Q68,82 78,96 Z" fill="#1e293b" />
+            <!-- チョーカー＆金リング -->
+            <rect x="42" y="76" width="16" height="3.5" rx="1.5" fill="#090d16" />
+            <circle cx="50" cy="81" r="2.5" fill="none" stroke="#facc15" stroke-width="1.4" />
+            <!-- 大人っぽい輪郭 -->
+            <path d="M26,44 Q26,72 50,76 Q74,72 74,44 Q74,26 50,26 Q26,26 26,44 Z" fill="#fde6d8" />
+            <!-- 斜め流し前髪 -->
+            <path d="M25,45 Q34,24 54,25 Q72,26 75,47 Q64,34 52,43 Q41,35 25,45 Z" fill="#0f172a" />
+            <!-- 切れ長の琥珀色の瞳＆長いまつ毛 -->
+            <path d="M31,51 Q38,47 44,51 Q38,54.5 31,51 Z" fill="#f59e0b" />
+            <path d="M56,51 Q62,47 69,51 Q62,54.5 56,51 Z" fill="#f59e0b" />
+            <circle cx="38" cy="51" r="2.1" fill="#090d16" />
+            <circle cx="62" cy="51" r="2.1" fill="#090d16" />
+            <circle cx="39" cy="50" r="0.9" fill="#ffffff" />
+            <circle cx="63" cy="50" r="0.9" fill="#ffffff" />
+            <path d="M29,49.5 Q37,45.5 45,50.5" fill="none" stroke="#090d16" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M71,49.5 Q63,45.5 55,50.5" fill="none" stroke="#090d16" stroke-width="2.1" stroke-linecap="round" />
+            <!-- ほのかなチーク＆色っぽい微笑み -->
+            <ellipse cx="33" cy="58" rx="4.5" ry="2" fill="#f43f5e" opacity="0.35" />
+            <ellipse cx="67" cy="58" rx="4.5" ry="2" fill="#f43f5e" opacity="0.35" />
+            <path d="M45,64 Q50,67.5 56,63.5" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `,
+        messages: {
+          zero: '借金ゼロ達成おめでとう……ふふっ、完璧な手綱さばきだったわね。ご褒美は何がいいかしらにゃ？♡',
+          warning: (name) => `あらあら……「${name}」の返済額が利息に負けてるわよ。ほっとくと膨らんじゃうから、今すぐ見直しましょうねにゃ。`,
+          noGamble: (amt) => `誘惑に勝って ${amt.toLocaleString()}円 も守り抜いたのね……そういう自制心のある大人、嫌いじゃないわよにゃん♪`,
+          normal: (daily) => `1日あたりの利息は ${daily.toFixed(1)}円 よ。ふふっ、今日も数字と向き合ってて偉いわね、ご主人さまにゃ♪`
+        }
+      },
+      rouge: {
+        name: 'ルージュ',
+        badge: '小悪魔バーテンダー・ルージュ',
+        role: '挑発＆駆け引き上手',
+        borderColor: 'border-rose-400/50',
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <!-- ワインレッドのウェーブヘア -->
+            <path d="M16,40 Q10,70 22,96 L78,96 Q90,70 84,40 Z" fill="#881337" />
+            <!-- 猫耳 -->
+            <polygon points="22,36 14,8 43,23" fill="#9f1239" />
+            <polygon points="78,36 86,8 57,23" fill="#9f1239" />
+            <polygon points="25,33 20,14 39,24" fill="#fda4af" />
+            <polygon points="75,33 80,14 61,24" fill="#fda4af" />
+            <!-- 首＆ワインレッドドレス -->
+            <rect x="43" y="72" width="14" height="14" fill="#fde6d8" />
+            <path d="M22,96 L36,82 L50,91 L64,82 L78,96 Z" fill="#be123c" />
+            <!-- チョーカー -->
+            <rect x="42" y="76" width="16" height="3" rx="1.5" fill="#1e1b4b" />
+            <!-- 輪郭 -->
+            <path d="M26,44 Q26,72 50,76 Q74,72 74,44 Q74,26 50,26 Q26,26 26,44 Z" fill="#fde6d8" />
+            <!-- 前髪 -->
+            <path d="M24,46 Q35,24 50,25 Q65,24 76,46 Q64,36 55,44 L50,36 L45,44 Q36,36 24,46 Z" fill="#9f1239" />
+            <!-- エメラルドグリーンの流し目 -->
+            <path d="M31,51 Q38,47 44,51 Q38,54.5 31,51 Z" fill="#10b981" />
+            <path d="M56,51 Q62,47 69,51 Q62,54.5 56,51 Z" fill="#10b981" />
+            <circle cx="39" cy="51" r="2.1" fill="#090d16" />
+            <circle cx="63" cy="51" r="2.1" fill="#090d16" />
+            <circle cx="40" cy="50" r="0.9" fill="#ffffff" />
+            <circle cx="64" cy="50" r="0.9" fill="#ffffff" />
+            <path d="M29,49 Q37,45 45,50.5" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round" />
+            <path d="M71,49 Q63,45 55,50.5" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round" />
+            <!-- 小悪魔スマイル -->
+            <ellipse cx="32" cy="58" rx="4.5" ry="2.2" fill="#fb7185" opacity="0.45" />
+            <ellipse cx="68" cy="58" rx="4.5" ry="2.2" fill="#fb7185" opacity="0.45" />
+            <path d="M44,63.5 Q48,67 51,64 Q54,67 57,63" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `,
+        messages: {
+          zero: 'へぇ〜、本当に完済しちゃったんだ！見直しちゃったわよ、今夜は乾杯しなきゃねにゃん♡',
+          warning: (name) => `ちょっとちょっと、「${name}」の返済額じゃ利息に負けちゃうわよ？ほら、さっさと作戦練り直すわよにゃ！`,
+          noGamble: (amt) => `そこをグッと我慢して ${amt.toLocaleString()}円 浮かせたなんて、意外にやるじゃない♪ アタシと一緒にもっと賢く使っちゃおっか？にゃん♡`,
+          normal: (daily) => `1日あたり ${daily.toFixed(1)}円 の利息かぁ……ギャンブルに溶かすより、アタシと完済レースする方がずっとスリルあるでしょ？にゃ♪`
+        }
+      },
+      serena: {
+        name: 'セレナ',
+        badge: '癒やしのお姉さん・セレナ',
+        role: '包容力＆大人グラマー',
+        borderColor: 'border-emerald-400/50',
+        svg: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <!-- 柔らかなブロンドヘア -->
+            <path d="M17,40 Q12,68 21,96 L79,96 Q88,68 83,40 Z" fill="#d97706" />
+            <!-- 猫耳 -->
+            <polygon points="22,36 15,9 43,23" fill="#f59e0b" />
+            <polygon points="78,36 85,9 57,23" fill="#f59e0b" />
+            <polygon points="25,33 20,15 39,24" fill="#fbcfe8" />
+            <polygon points="75,33 80,15 61,24" fill="#fbcfe8" />
+            <!-- 首＆エメラルドドレス -->
+            <rect x="43" y="72" width="14" height="14" fill="#fde6d8" />
+            <path d="M22,96 Q35,83 50,87 Q65,83 78,96 Z" fill="#047857" />
+            <!-- パールネックレス風 -->
+            <path d="M41,77 Q50,81 59,77" fill="none" stroke="#fef3c7" stroke-width="2.2" stroke-dasharray="2,2" />
+            <!-- 輪郭 -->
+            <path d="M26,44 Q26,72 50,76 Q74,72 74,44 Q74,26 50,26 Q26,26 26,44 Z" fill="#fde6d8" />
+            <!-- 優雅な前髪 -->
+            <path d="M25,46 Q35,25 50,26 Q65,25 75,46 Q63,36 50,42 Q37,36 25,46 Z" fill="#f59e0b" />
+            <!-- 優しいブルーの垂れ目ぎみ瞳 -->
+            <path d="M31,51.5 Q38,47.5 44,52 Q38,55.5 31,51.5 Z" fill="#2563eb" />
+            <path d="M56,52 Q62,47.5 69,51.5 Q62,55.5 56,52 Z" fill="#2563eb" />
+            <circle cx="38" cy="51.8" r="2.1" fill="#090d16" />
+            <circle cx="62" cy="51.8" r="2.1" fill="#090d16" />
+            <circle cx="39" cy="50.8" r="0.9" fill="#ffffff" />
+            <circle cx="63" cy="50.8" r="0.9" fill="#ffffff" />
+            <path d="M30,49.5 Q38,46 45,51.5" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M70,49.5 Q62,46 55,51.5" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round" />
+            <!-- 優しい微笑み -->
+            <ellipse cx="32" cy="58.5" rx="4.5" ry="2.2" fill="#fb7185" opacity="0.45" />
+            <ellipse cx="68" cy="58.5" rx="4.5" ry="2.2" fill="#fb7185" opacity="0.45" />
+            <path d="M45,64 Q50,67.5 55,64" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `,
+        messages: {
+          zero: '完済おめでとう……本当によく頑張ったわね。よしよし、今まで我慢した分、ゆっくり羽を伸ばしましょうねにゃん♡',
+          warning: (name) => `無理はしないでね、でも「${name}」の返済額が利息より少ないみたい。一緒に少しずつ調整しましょうねにゃ。`,
+          noGamble: (amt) => `${amt.toLocaleString()}円 も我慢できたのね……すごく立派よ。その頑張り、私がちゃんと見てるからねにゃん♡`,
+          normal: (daily) => `1日あたりの利息は ${daily.toFixed(1)}円 よ。焦らなくても大丈夫、毎月コツコツ減らしていけば必ずゴールできるわよにゃん。`
+        }
+      }
+    };
+
     // =========================================================================
     // 状態管理 & 定数
     // =========================================================================
@@ -474,7 +576,8 @@
 
     let appState = {
       lenders: [],
-      noGambleLogs: []
+      noGambleLogs: [],
+      selectedCat: 'chloe'
     };
 
     let timelineChartInstance = null;
@@ -499,6 +602,9 @@
           if (parsed && Array.isArray(parsed.lenders)) {
             appState.lenders = parsed.lenders.slice(0, MAX_LENDERS);
             appState.noGambleLogs = Array.isArray(parsed.noGambleLogs) ? parsed.noGambleLogs : [];
+            if (parsed.selectedCat && CAT_PERSONAS[parsed.selectedCat]) {
+              appState.selectedCat = parsed.selectedCat;
+            }
           }
         } catch (e) {
           console.error('保存データの読み込みに失敗しました:', e);
@@ -509,9 +615,43 @@
         appState.lenders.push(createDefaultLender(1));
       }
 
+      // 固定セクション用のサブ猫娘アイコンを描画
+      document.getElementById('lenderSectionCatIcon').innerHTML = CAT_PERSONAS.rouge.svg;
+      document.getElementById('trackerSectionCatIcon').innerHTML = CAT_PERSONAS.serena.svg;
+
+      applyCatPersonaUI();
       renderLenders();
       renderNoGambleSection();
       recalculateAll();
+    }
+
+    function switchCatPersona(key) {
+      if (!CAT_PERSONAS[key]) return;
+      appState.selectedCat = key;
+      saveState();
+      applyCatPersonaUI();
+      recalculateAll();
+    }
+
+    function applyCatPersonaUI() {
+      const persona = CAT_PERSONAS[appState.selectedCat] || CAT_PERSONAS.chloe;
+      const avatarBox = document.getElementById('catHeroAvatarBox');
+      avatarBox.innerHTML = persona.svg;
+      avatarBox.className = `w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-slate-950/80 border ${persona.borderColor} flex items-center justify-center p-1.5 shadow-inner overflow-hidden`;
+
+      document.getElementById('catHeroBadge').textContent = persona.badge;
+      document.getElementById('catHeroRole').textContent = persona.role;
+      document.getElementById('simBoxTitle').innerHTML = `<span>🐾 ${persona.name}の繰り上げ返済インパクト試算</span>`;
+
+      ['chloe', 'rouge', 'serena'].forEach(k => {
+        const btn = document.getElementById('btnChar' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (!btn) return;
+        if (k === appState.selectedCat) {
+          btn.className = 'px-2.5 py-1 rounded-lg font-bold transition bg-amber-500 text-slate-950 shadow-xs';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg font-bold transition text-slate-300 hover:text-white';
+        }
+      });
     }
 
     function saveState(showToastMsg = false) {
@@ -519,10 +659,10 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         const indicator = document.getElementById('saveIndicator');
         if (indicator) {
-          indicator.textContent = '自動保存したにゃ (' + new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + ')';
+          indicator.textContent = '自動保存済み (' + new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + ')';
         }
         if (showToastMsg) {
-          showToast('データを保存したにゃ！');
+          showToast('データを保存したわよ');
         }
       } catch (e) {
         console.error('保存エラー:', e);
@@ -737,715 +877,4 @@
       });
 
       const normalSim = simulatePortfolioTimeline(activeItems, 0);
-      const noGambleTotal = appState.noGambleLogs.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-      const boostedSim = simulatePortfolioTimeline(activeItems, noGambleTotal);
-
-      const catGreetingEl = document.getElementById('catGreetingMessage');
-      if (totalWithInterest <= 0) {
-        catGreetingEl.textContent = '借金ゼロ達成おめでとうだにゃー！！🎉 アタシも嬉しいにゃん！';
-      } else if (insufficientNames.length > 0) {
-        catGreetingEl.textContent = `にゃにゃっ！「${insufficientNames[0]}」の返済額が利息に負けてるにゃ…設定を見直してみるにゃ！`;
-      } else if (noGambleTotal > 0) {
-        catGreetingEl.textContent = `ギャンブル我慢で ${noGambleTotal.toLocaleString()}円 も守れてるにゃ！その調子で完済まで突っ走るにゃん🐾`;
-      } else {
-        catGreetingEl.textContent = `1日あたりの利息は ${totalDailyInterest.toFixed(1)}円 だにゃ。今日もコツコツ管理できてえらいにゃん🐾`;
-      }
-
-      document.getElementById('summaryTotalWithInterest').textContent = totalWithInterest.toLocaleString();
-      document.getElementById('summaryTotalPrincipal').textContent = totalPrincipal.toLocaleString() + '円';
-      document.getElementById('summaryAccruedInterest').textContent = totalAccruedInterest.toLocaleString();
-      document.getElementById('summaryDailyInterest').textContent = totalDailyInterest.toFixed(1);
-      document.getElementById('summaryMonthlyPayment').textContent = totalMonthlyPayment.toLocaleString() + '円 / 月';
-      document.getElementById('summaryActiveCountBadge').textContent = `${activeItems.length}社計算中`;
-
-      if (totalWithInterest <= 0) {
-        document.getElementById('summaryPayoffDate').textContent = '完済済みだにゃ！';
-        document.getElementById('summaryRemainingDuration').textContent = '残債 0円';
-        document.getElementById('summaryFutureInterest').textContent = '0円';
-      } else {
-        document.getElementById('summaryPayoffDate').textContent = normalSim.payoffDateStr;
-        if (normalSim.months > 0) {
-          const yrs = Math.floor(normalSim.months / 12);
-          const mos = normalSim.months % 12;
-          const durText = yrs > 0 ? `あと${yrs}年${mos}ヶ月（全${normalSim.months}回）` : `あと${mos}ヶ月`;
-          document.getElementById('summaryRemainingDuration').textContent = durText;
-          document.getElementById('summaryFutureInterest').textContent = normalSim.totalFutureInterest.toLocaleString() + '円';
-        } else {
-          document.getElementById('summaryRemainingDuration').textContent = '返済額を見直すにゃ';
-          document.getElementById('summaryFutureInterest').textContent = '---';
-        }
-      }
-
-      const warningBanner = document.getElementById('globalWarningBanner');
-      if (insufficientNames.length > 0) {
-        warningBanner.classList.remove('hidden');
-        document.getElementById('globalWarningText').textContent =
-          `「${insufficientNames.join('、')}」は月々の返済額が月間利息以下（または0円）だから元本が減らないにゃ。返済額を増やしてみるにゃ！`;
-      } else {
-        warningBanner.classList.add('hidden');
-      }
-
-      document.getElementById('summaryNoGambleTotal').textContent = noGambleTotal.toLocaleString();
-      document.getElementById('trackerTotalAmount').textContent = noGambleTotal.toLocaleString();
-
-      const impactSummaryEl = document.getElementById('summaryNoGambleImpact');
-      const simTextEl = document.getElementById('noGambleSimulationText');
-
-      if (noGambleTotal <= 0) {
-        impactSummaryEl.textContent = '我慢した記録を追加するにゃ！';
-        simTextEl.textContent = '我慢して守った金額を記録すると、借金完済をどれだけ短縮できるかアタシが自動計算するにゃ！';
-      } else if (totalWithInterest <= 0) {
-        impactSummaryEl.textContent = '借金ゼロ達成！全部キミの資産だにゃ！';
-        simTextEl.textContent = `すごすぎるにゃ！${noGambleTotal.toLocaleString()}円の防衛資金がそのまま手元の宝物になってるにゃん！`;
-      } else {
-        const coverPct = Math.min(100, ((noGambleTotal / totalWithInterest) * 100)).toFixed(1);
-        impactSummaryEl.textContent = `総借金の ${coverPct}% 相当を防衛中にゃ！`;
-
-        if (normalSim.months > 0 && boostedSim.months >= 0) {
-          const savedMonths = Math.max(0, normalSim.months - boostedSim.months);
-          const savedInterest = Math.max(0, normalSim.totalFutureInterest - boostedSim.totalFutureInterest);
-          simTextEl.innerHTML = `累計 <strong>${noGambleTotal.toLocaleString()}円</strong>（総借金の <strong>${coverPct}%</strong>）を金利が高い借入へ繰り上げ返済すると、完済が <strong class="text-emerald-300 text-base">${savedMonths}ヶ月短縮</strong>（${boostedSim.payoffDateStr}完済）されて、将来利息を約 <strong class="text-emerald-300">${savedInterest.toLocaleString()}円</strong> も減らせるにゃ！`;
-        } else {
-          simTextEl.innerHTML = `現在までに <strong>${noGambleTotal.toLocaleString()}円</strong>（今の総借金の <strong>${coverPct}%</strong> 相当）をギャンブルから守り抜いたにゃ！えらいにゃん！`;
-        }
-      }
-
-      updateCharts(activeItems, normalSim, boostedSim);
-    }
-
-    // =========================================================================
-    // 借入先カードの描画・操作（最大10社）
-    // =========================================================================
-    function renderLenders() {
-      const container = document.getElementById('lendersContainer');
-      const counterText = document.getElementById('slotCounterText');
-      const addBtn = document.getElementById('addLenderBtn');
-
-      counterText.textContent = `${appState.lenders.length} / ${MAX_LENDERS}社`;
-      addBtn.disabled = appState.lenders.length >= MAX_LENDERS;
-
-      container.innerHTML = '';
-
-      appState.lenders.forEach((lender, index) => {
-        const color = LENDER_COLORS[index % LENDER_COLORS.length];
-        const card = document.createElement('div');
-        card.id = `card_${lender.id}`;
-        card.className = `bg-white rounded-2xl p-4 shadow-sm border transition ${
-          lender.active ? 'border-slate-200/90' : 'border-slate-200/50 opacity-60 bg-slate-50'
-        }`;
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div class="flex items-center gap-2 flex-1 min-w-0">
-              <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-xs" style="background-color: ${color}"></span>
-              <span class="text-xs font-bold text-slate-400 shrink-0">#${index + 1}</span>
-              <input
-                type="text"
-                value="${escapeHtml(lender.name)}"
-                onchange="updateLenderField('${lender.id}', 'name', this.value)"
-                placeholder="借入先名を入力するにゃ"
-                class="font-bold text-sm sm:text-base text-slate-800 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-emerald-500 focus:outline-none px-1 py-0.5 w-full truncate"
-              />
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <label class="inline-flex items-center gap-1 text-[11px] text-slate-500 cursor-pointer select-none bg-slate-100 px-2 py-1 rounded-lg">
-                <input type="checkbox" ${lender.active ? 'checked' : ''} onchange="updateLenderField('${lender.id}', 'active', this.checked)" class="rounded text-emerald-600" />
-                <span>計算対象</span>
-              </label>
-              ${appState.lenders.length > 1 ? `
-                <button onclick="removeLenderSlot('${lender.id}')" title="この社を削除" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                </button>
-              ` : ''}
-            </div>
-          </div>
-
-          <div class="my-3 bg-slate-50 rounded-xl p-3 border border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-[11px] text-slate-500">今の残高（日割り利息込み）</div>
-              <div class="text-lg sm:text-xl font-extrabold text-slate-900">
-                <span id="disp_total_${lender.id}">0</span><span class="text-xs font-semibold text-slate-500 ml-0.5">円</span>
-              </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
-                経過 <span id="disp_days_${lender.id}" class="font-semibold text-slate-700">0</span>日 /
-                経過利息 <span id="disp_accrued_${lender.id}" class="font-semibold text-rose-600">+0円</span>
-                （<span id="disp_daily_${lender.id}">0</span>円/日）
-              </div>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <button onclick="openAdjustModal('${lender.id}', 'borrow')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold transition">
-                + 追加借入 / 修正
-              </button>
-              <button onclick="openAdjustModal('${lender.id}', 'repay')" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-[11px] font-bold transition">
-                - 返済反映
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">元本（基準日時点・円）</label>
-              <input
-                type="number"
-                min="0"
-                step="1"
-                value="${lender.principal}"
-                oninput="updateLenderField('${lender.id}', 'principal', Number(this.value))"
-                class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">年利（%）</label>
-              <input
-                type="number"
-                min="0"
-                max="100"
-                step="0.1"
-                value="${lender.rate}"
-                oninput="updateLenderField('${lender.id}', 'rate', Number(this.value))"
-                class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">月々の返済額（円）</label>
-              <input
-                type="number"
-                min="0"
-                step="100"
-                value="${lender.monthlyPayment}"
-                oninput="updateLenderField('${lender.id}', 'monthlyPayment', Number(this.value))"
-                class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">元本基準日（日割り起算）</label>
-              <input
-                type="date"
-                value="${lender.baseDate}"
-                onchange="updateLenderField('${lender.id}', 'baseDate', this.value)"
-                class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-          </div>
-
-          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-500">この社の完済目安にゃ:</span>
-            <span id="disp_payoff_${lender.id}" class="font-bold text-blue-600">---</span>
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
-
-      recalculateAll();
-    }
-
-    function updateLenderCardDisplay(id, metrics) {
-      const totalEl = document.getElementById(`disp_total_${id}`);
-      const daysEl = document.getElementById(`disp_days_${id}`);
-      const accruedEl = document.getElementById(`disp_accrued_${id}`);
-      const dailyEl = document.getElementById(`disp_daily_${id}`);
-      const payoffEl = document.getElementById(`disp_payoff_${id}`);
-
-      if (!totalEl) return;
-
-      totalEl.textContent = metrics.currentTotal.toLocaleString();
-      daysEl.textContent = metrics.elapsedDays;
-      accruedEl.textContent = `+${metrics.accruedInterest.toLocaleString()}円`;
-      dailyEl.textContent = metrics.dailyInterestExact.toFixed(1);
-
-      if (metrics.status === 'paid') {
-        payoffEl.textContent = '完済済みだにゃ！ (0円)';
-        payoffEl.className = 'font-bold text-emerald-600';
-      } else if (metrics.status === 'no_payment') {
-        payoffEl.textContent = '月々の返済額を設定するにゃ';
-        payoffEl.className = 'font-semibold text-slate-400';
-      } else if (metrics.status === 'insufficient') {
-        payoffEl.textContent = `返済額不足にゃ（月利息 約${Math.ceil(metrics.approxMonthlyInterest).toLocaleString()}円）`;
-        payoffEl.className = 'font-bold text-rose-600';
-      } else {
-        const now = new Date();
-        const targetDate = new Date(now.getFullYear(), now.getMonth() + metrics.monthsToPayoff, 1);
-        const ym = `${targetDate.getFullYear()}年${targetDate.getMonth() + 1}月`;
-        payoffEl.textContent = `${ym}（あと${metrics.monthsToPayoff}ヶ月 / 利息計 約${metrics.totalFutureInterest.toLocaleString()}円）`;
-        payoffEl.className = 'font-bold text-blue-600';
-      }
-    }
-
-    function addLenderSlot() {
-      if (appState.lenders.length >= MAX_LENDERS) {
-        showToast('借入先は最大10社までだにゃ！');
-        return;
-      }
-      const nextNum = appState.lenders.length + 1;
-      appState.lenders.push(createDefaultLender(nextNum));
-      saveState();
-      renderLenders();
-      showToast(`${nextNum}社目の入力枠を追加したにゃ！`);
-    }
-
-    function removeLenderSlot(id) {
-      if (appState.lenders.length <= 1) return;
-      appState.lenders = appState.lenders.filter(l => l.id !== id);
-      saveState();
-      renderLenders();
-      showToast('借入先を削除したにゃ');
-    }
-
-    function updateLenderField(id, field, value) {
-      const target = appState.lenders.find(l => l.id === id);
-      if (!target) return;
-      target[field] = value;
-      saveState();
-      if (field === 'active') {
-        renderLenders();
-      } else {
-        recalculateAll();
-      }
-    }
-
-    // =========================================================================
-    // 残高更新モーダル
-    // =========================================================================
-    function openAdjustModal(lenderId, defaultMode = 'borrow') {
-      const lender = appState.lenders.find(l => l.id === lenderId);
-      if (!lender) return;
-
-      currentAdjustLenderId = lenderId;
-      const metrics = calculateLenderMetrics(lender);
-
-      document.getElementById('adjustLenderName').textContent = lender.name || '名称未設定';
-      document.getElementById('adjustCurrentPrincipal').textContent = metrics.principal.toLocaleString() + '円';
-      document.getElementById('adjustCurrentAccrued').textContent = '+' + metrics.accruedInterest.toLocaleString() + '円';
-      document.getElementById('adjustTodayStr').textContent = getTodayStr();
-      document.getElementById('adjustAmountInput').value = '';
-      document.getElementById('adjustResetDateCheckbox').checked = true;
-
-      setAdjustMode(defaultMode);
-
-      const modal = document.getElementById('balanceAdjustModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('adjustAmountInput').focus(), 50);
-    }
-
-    function closeAdjustModal() {
-      const modal = document.getElementById('balanceAdjustModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      currentAdjustLenderId = null;
-    }
-
-    function setAdjustMode(mode) {
-      currentAdjustMode = mode;
-      const borrowBtn = document.getElementById('modeBorrowBtn');
-      const repayBtn = document.getElementById('modeRepayBtn');
-      const overwriteBtn = document.getElementById('modeOverwriteBtn');
-      const label = document.getElementById('adjustAmountLabel');
-
-      const baseClass = 'py-2 px-2 text-xs font-bold rounded-xl border transition ';
-      borrowBtn.className = baseClass + (mode === 'borrow' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50');
-      repayBtn.className = baseClass + (mode === 'repay' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50');
-      overwriteBtn.className = baseClass + (mode === 'overwrite' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50');
-
-      if (mode === 'borrow') {
-        label.textContent = '追加で借り入れた金額（円）';
-      } else if (mode === 'repay') {
-        label.textContent = '返済した金額（円）※経過利息を精算後に元本充当するにゃ';
-      } else {
-        label.textContent = '新しい借入残高（円）';
-      }
-    }
-
-    function applyBalanceAdjustment() {
-      const lender = appState.lenders.find(l => l.id === currentAdjustLenderId);
-      if (!lender) return;
-
-      const amount = Math.max(0, Number(document.getElementById('adjustAmountInput').value) || 0);
-      const resetDate = document.getElementById('adjustResetDateCheckbox').checked;
-      const metrics = calculateLenderMetrics(lender);
-
-      if (currentAdjustMode === 'borrow') {
-        lender.principal = metrics.currentTotal + amount;
-      } else if (currentAdjustMode === 'repay') {
-        lender.principal = Math.max(0, metrics.currentTotal - amount);
-      } else {
-        lender.principal = amount;
-      }
-
-      if (resetDate) {
-        lender.baseDate = getTodayStr();
-      }
-
-      saveState();
-      closeAdjustModal();
-      renderLenders();
-      showToast('借入残高を更新したにゃ！');
-    }
-
-    // =========================================================================
-    // ギャンブルしなかった資金トラッカー
-    // =========================================================================
-    function quickAddNoGamble(amount, memo) {
-      addNoGambleEntry(amount, memo);
-    }
-
-    function handleCustomNoGambleSubmit(e) {
-      e.preventDefault();
-      const amountInput = document.getElementById('customNoGambleAmount');
-      const memoInput = document.getElementById('customNoGambleMemo');
-      const amount = Math.floor(Number(amountInput.value) || 0);
-      if (amount <= 0) return;
-
-      const memo = memoInput.value.trim() || 'ギャンブル我慢できたにゃ！';
-      addNoGambleEntry(amount, memo);
-      amountInput.value = '';
-      memoInput.value = '';
-    }
-
-    function addNoGambleEntry(amount, memo) {
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      appState.noGambleLogs.unshift({
-        id: 'ng_' + Date.now(),
-        amount,
-        memo,
-        date: dateStr
-      });
-
-      saveState();
-      renderNoGambleSection();
-      recalculateAll();
-      showToast(`+${amount.toLocaleString()}円 を我慢資金に記録したにゃ！すごいニャン！`);
-    }
-
-    function deleteNoGambleEntry(id) {
-      appState.noGambleLogs = appState.noGambleLogs.filter(item => item.id !== id);
-      saveState();
-      renderNoGambleSection();
-      recalculateAll();
-    }
-
-    function clearNoGambleHistory() {
-      if (appState.noGambleLogs.length === 0) return;
-      appState.noGambleLogs = [];
-      saveState();
-      renderNoGambleSection();
-      recalculateAll();
-      showToast('我慢資金の履歴をリセットしたにゃ');
-    }
-
-    function renderNoGambleSection() {
-      const listEl = document.getElementById('noGambleHistoryList');
-      listEl.innerHTML = '';
-
-      if (appState.noGambleLogs.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-10 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">
-            まだ記録がないにゃ。<br>ギャンブルを我慢して浮いたお金を左のボタンから記録してみるにゃん！🐾
-          </div>
-        `;
-        return;
-      }
-
-      appState.noGambleLogs.slice(0, 20).forEach(entry => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between bg-slate-50 hover:bg-emerald-50/50 border border-slate-200/80 rounded-xl px-3 py-2.5 transition';
-        row.innerHTML = `
-          <div class="min-w-0 pr-2">
-            <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(entry.memo)}</div>
-            <div class="text-[10px] text-slate-400">${escapeHtml(entry.date)}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs sm:text-sm font-extrabold text-emerald-700">+${Number(entry.amount).toLocaleString()}円</span>
-            <button onclick="deleteNoGambleEntry('${entry.id}')" title="削除" class="text-slate-400 hover:text-rose-500 text-xs px-1">✕</button>
-          </div>
-        `;
-        listEl.appendChild(row);
-      });
-    }
-
-    // =========================================================================
-    // Chart.js グラフ描画
-    // =========================================================================
-    function hexToRgba(hex, alpha) {
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
-
-    function updateCharts(activeItems, normalSim, boostedSim) {
-      const compareBoosted = document.getElementById('simulateApplySavedCheckbox').checked;
-
-      const timelineCtx = document.getElementById('timelineChart').getContext('2d');
-      if (timelineChartInstance) {
-        timelineChartInstance.destroy();
-      }
-
-      const datasets = [];
-
-      if (normalSim.lenderSeries && normalSim.lenderSeries.length > 0) {
-        normalSim.lenderSeries.forEach((series) => {
-          datasets.push({
-            label: series.name,
-            data: series.history,
-            borderColor: series.color,
-            backgroundColor: hexToRgba(series.color, 0.28),
-            fill: true,
-            stack: 'debtStack',
-            tension: 0.25,
-            pointRadius: normalSim.labels.length > 36 ? 0 : 2,
-            borderWidth: 2
-          });
-        });
-      } else {
-        datasets.push({
-          label: '残高合計',
-          data: normalSim.dataPoints,
-          borderColor: '#16a34a',
-          backgroundColor: 'rgba(22, 163, 74, 0.15)',
-          fill: true,
-          tension: 0.25,
-          pointRadius: 2,
-          borderWidth: 2
-        });
-      }
-
-      if (compareBoosted) {
-        const maxLen = Math.max(normalSim.labels.length, boostedSim.labels.length);
-        const paddedBoosted = [...boostedSim.dataPoints];
-        while (paddedBoosted.length < maxLen) {
-          paddedBoosted.push(0);
-        }
-        datasets.push({
-          label: '我慢資金充当後の合計残高',
-          data: paddedBoosted,
-          borderColor: '#0f172a',
-          backgroundColor: 'transparent',
-          borderDash: [6, 4],
-          fill: false,
-          tension: 0.25,
-          pointRadius: 0,
-          borderWidth: 2.5,
-          order: -1
-        });
-      }
-
-      timelineChartInstance = new Chart(timelineCtx, {
-        type: 'line',
-        data: {
-          labels: normalSim.labels,
-          datasets
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: {
-            mode: 'index',
-            intersect: false
-          },
-          plugins: {
-            legend: {
-              position: 'top',
-              labels: {
-                boxWidth: 12,
-                font: { size: 11 }
-              }
-            },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.raw).toLocaleString()}円`,
-                footer: (tooltipItems) => {
-                  const stackItems = tooltipItems.filter(i => i.dataset.stack === 'debtStack');
-                  if (stackItems.length > 1) {
-                    const sum = stackItems.reduce((acc, item) => acc + Number(item.raw || 0), 0);
-                    return `合計残高: ${sum.toLocaleString()}円`;
-                  }
-                  return '';
-                }
-              }
-            }
-          },
-          scales: {
-            y: {
-              stacked: true,
-              beginAtZero: true,
-              ticks: {
-                font: { size: 10 },
-                callback: (val) => (val >= 10000 ? (val / 10000) + '万円' : val + '円')
-              },
-              grid: { color: '#f1f5f9' }
-            },
-            x: {
-              ticks: {
-                font: { size: 10 },
-                maxTicksLimit: 8
-              },
-              grid: { display: false }
-            }
-          }
-        }
-      });
-
-      const breakdownCanvas = document.getElementById('breakdownChart');
-      const emptyStateEl = document.getElementById('breakdownEmptyState');
-      const validItems = activeItems.filter(item => item.metrics.currentTotal > 0);
-
-      if (breakdownChartInstance) {
-        breakdownChartInstance.destroy();
-      }
-
-      if (validItems.length === 0) {
-        breakdownCanvas.classList.add('hidden');
-        emptyStateEl.classList.remove('hidden');
-      } else {
-        breakdownCanvas.classList.remove('hidden');
-        emptyStateEl.classList.add('hidden');
-
-        const labels = validItems.map(i => i.lender.name || '名称未設定');
-        const values = validItems.map(i => i.metrics.currentTotal);
-        const colors = validItems.map(i => {
-          const idx = appState.lenders.findIndex(l => l.id === i.lender.id);
-          return LENDER_COLORS[idx % LENDER_COLORS.length];
-        });
-
-        breakdownChartInstance = new Chart(breakdownCanvas.getContext('2d'), {
-          type: 'doughnut',
-          data: {
-            labels,
-            datasets: [{
-              data: values,
-              backgroundColor: colors,
-              borderWidth: 2,
-              borderColor: '#ffffff'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '62%',
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: {
-                  boxWidth: 10,
-                  font: { size: 11 }
-                }
-              },
-              tooltip: {
-                callbacks: {
-                  label: (ctx) => {
-                    const total = values.reduce((a, b) => a + b, 0);
-                    const pct = total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : 0;
-                    return `${ctx.label}: ${Number(ctx.raw).toLocaleString()}円 (${pct}%)`;
-                  }
-                }
-              }
-            }
-          }
-        });
-      }
-    }
-
-    // =========================================================================
-    // バックアップ・復元・サンプルデータ
-    // =========================================================================
-    function openBackupModal() {
-      document.getElementById('backupTextarea').value = JSON.stringify(appState);
-      const modal = document.getElementById('backupModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeBackupModal() {
-      const modal = document.getElementById('backupModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function exportJsonData() {
-      const textarea = document.getElementById('backupTextarea');
-      textarea.value = JSON.stringify(appState);
-      textarea.select();
-      document.execCommand('copy');
-      showToast('バックアップデータをコピーしたにゃ！');
-    }
-
-    function importJsonData() {
-      const raw = document.getElementById('backupTextarea').value.trim();
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.lenders)) {
-          showToast('データ形式が正しくないにゃ…');
-          return;
-        }
-        appState.lenders = parsed.lenders.slice(0, MAX_LENDERS);
-        appState.noGambleLogs = Array.isArray(parsed.noGambleLogs) ? parsed.noGambleLogs : [];
-        saveState();
-        renderLenders();
-        renderNoGambleSection();
-        closeBackupModal();
-        showToast('データを復元したにゃ！');
-      } catch (e) {
-        showToast('JSONの読み込みに失敗したにゃ…');
-      }
-    }
-
-    function loadSampleData() {
-      const today = new Date();
-      const daysAgo = (d) => {
-        const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() - d);
-        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-      };
-
-      appState = {
-        lenders: [
-          { id: 's1', name: 'A社カードローン', principal: 450000, rate: 18.0, baseDate: daysAgo(12), monthlyPayment: 15000, active: true },
-          { id: 's2', name: 'B銀行フリーローン', principal: 680000, rate: 14.5, baseDate: daysAgo(5), monthlyPayment: 20000, active: true },
-          { id: 's3', name: 'C社リボ払い', principal: 220000, rate: 15.0, baseDate: daysAgo(20), monthlyPayment: 10000, active: true }
-        ],
-        noGambleLogs: [
-          { id: 'ng1', amount: 30000, memo: '週末パチンコ行かず我慢できたにゃ！', date: '2026/12/13 18:30' },
-          { id: 'ng2', amount: 15000, memo: '仕事帰りの誘惑に勝ったにゃ！', date: '2026/12/10 20:15' }
-        ]
-      };
-      saveState();
-      renderLenders();
-      renderNoGambleSection();
-      closeBackupModal();
-      showToast('サンプルデータを読み込んだにゃ！');
-    }
-
-    // =========================================================================
-    // ユーティリティ
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      const textEl = document.getElementById('toastText');
-      if (textEl) textEl.textContent = msg;
-      el.classList.remove('opacity-0');
-      el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    window.addEventListener('DOMContentLoaded', initApp);
-  </script>
-</body>
-</html>
+      const noGambleTotal = app
