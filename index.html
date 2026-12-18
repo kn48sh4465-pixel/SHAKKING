@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="./nyanko.JPG">
-  <link rel="apple-touch-icon-precomposed" href="./nyanko.JPG">
-  <title>月次マネースケジュール＆返済トラッカー</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./shirei.JPG">
+  <link rel="apple-touch-icon-precomposed" href="./shirei.JPG">
+  <title>グリグリ解放司令部</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -479,7 +479,7 @@
 <body>
 
 <header>
-  <h1>月次マネースケジュール＆返済トラッカー</h1>
+  <h1>グリグリ解放司令部</h1>
 </header>
 
 <div class="container">
@@ -668,7 +668,7 @@
 <script>
   const STORAGE_KEY = 'money_debt_tracker_v1';
 
-  // イラスト設定（ピンチなし・4パターン）
+  // イラスト設定（ピンチなし・5パターン）
   const MASCOT = {
     normal: {
       img: 'kanri.JPG',
@@ -689,6 +689,11 @@
       img: 'clear.JPG',
       label: '達成',
       text: '守れたにゃ！今月も全部クリアだにゃ！'
+    },
+    commander: {
+      img: 'shirei.JPG',
+      label: '司令部長',
+      text: '解放司令部より指示するにゃ！今日も前向きに進めるにゃ！'
     }
   };
 
@@ -766,14 +771,14 @@
       checkScheduleMascot();
     } else if (tab === 'debts') {
       renderDebtInputs();
-      setMascot('normal', '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！');
+      setMascot('commander', '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！解放まであと少しだにゃ！');
     } else if (tab === 'graph') {
       renderChart();
       renderHistory();
       setMascot('guide', '各社ごとの折れ線グラフだにゃ。少しずつ下がるのを見るのが楽しみだにゃ！');
     } else if (tab === 'saved') {
       renderSaved();
-      setMascot('normal', '使わなかった資金をどんどん記録するにゃ！');
+      setMascot('commander', '使わなかった資金をどんどん記録するにゃ！その調子で防衛線を死守するにゃ！');
     }
   }
 
