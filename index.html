@@ -201,6 +201,102 @@
     .val.expense { color: var(--danger); }
     .val.balance { color: var(--accent); }
 
+    /* カレンダー表示 */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-cell {
+      min-height: 58px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cal-day-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cal-event-mini {
+      font-size: 0.62rem;
+      line-height: 1.2;
+      padding: 1px 3px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .cal-event-mini.income {
+      background: rgba(2, 132, 199, 0.14);
+      color: var(--blue);
+    }
+
+    .cal-event-mini.expense {
+      background: rgba(225, 29, 72, 0.14);
+      color: var(--danger);
+    }
+
+    .cal-event-mini.done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .cal-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn-mini {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: auto;
+    }
+
     /* フォーム */
     .form-grid {
       display: grid;
@@ -286,6 +382,11 @@
       border-color: rgba(5, 150, 105, 0.45);
     }
 
+    .item-row.done .item-title,
+    .item-row.done .item-amount {
+      text-decoration: line-through;
+    }
+
     .item-left {
       display: flex;
       align-items: center;
@@ -347,6 +448,11 @@
 
     .item-amount.income { color: var(--blue); }
     .item-amount.expense { color: var(--danger); }
+
+    .item-actions {
+      display: flex;
+      gap: 4px;
+    }
 
     /* 借金10社テーブル */
     .debt-row {
@@ -518,7 +624,15 @@
         </div>
       </div>
 
-      <div class="card-title" style="margin-top:6px;">予定を追加</div>
+      <div class="card-title" style="margin-top:6px;">月間カレンダー</div>
+      <div class="cal-weekdays">
+        <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="scheduleFormTitle" style="margin-top:6px;">予定を追加</div>
       <div class="form-grid">
         <div>
           <label class="field-label">種別</label>
@@ -551,12 +665,17 @@
           <input type="text" id="schTitle" placeholder="例: A社返済、電気代、本業給料など">
         </div>
       </div>
-      <button type="button" class="btn btn-primary" onclick="addSchedule()">スケジュールに追加</button>
+      <button type="button" class="btn btn-primary" id="schSubmitBtn" onclick="addSchedule()">スケジュールに追加</button>
+      <button type="button" class="btn btn-secondary" id="schCancelEditBtn" style="display:none; margin-top:6px;" onclick="cancelEditSchedule()">編集をキャンセル</button>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>今月のスケジュール一覧</span>
+        <span id="scheduleListTitle">今月のスケジュール一覧</span>
+      </div>
+      <div class="cal-filter-bar" id="calFilterBar" style="display:none;">
+        <span id="calFilterLabel"></span>
+        <button type="button" class="btn-mini" onclick="clearSelectedDate()">全表示に戻す</button>
       </div>
       <div class="list" id="scheduleList"></div>
     </div>
@@ -719,6 +838,8 @@
   let data = loadData();
   let currentYear = new Date().getFullYear();
   let currentMonth = new Date().getMonth() + 1; // 1-12
+  let editingScheduleId = null;
+  let selectedDateStr = null;
   let debtChart = null;
 
   function loadData() {
@@ -791,6 +912,8 @@
       currentMonth = 12;
       currentYear--;
     }
+    selectedDateStr = null;
+    cancelEditSchedule();
     renderSchedule();
     checkScheduleMascot();
   }
@@ -804,6 +927,27 @@
 
     if (!date || !amount || amount <= 0) {
       setMascot('guide', '日付と金額をちゃんと入力してほしいにゃ！');
+      return;
+    }
+
+    if (editingScheduleId !== null) {
+      const target = data.schedules.find(s => s.id === editingScheduleId);
+      if (target) {
+        target.type = type;
+        target.category = category;
+        target.date = date;
+        target.amount = amount;
+        target.title = title;
+      }
+      editingScheduleId = null;
+      document.getElementById('scheduleFormTitle').textContent = '予定を追加';
+      document.getElementById('schSubmitBtn').textContent = 'スケジュールに追加';
+      document.getElementById('schCancelEditBtn').style.display = 'none';
+      document.getElementById('schAmount').value = '';
+      document.getElementById('schTitle').value = '';
+      saveData();
+      renderSchedule();
+      setMascot('guide', `「${title}」の予定を更新したにゃ！確認しておくにゃ！`);
       return;
     }
 
@@ -822,6 +966,30 @@
     document.getElementById('schTitle').value = '';
     renderSchedule();
     setMascot('guide', `「${title}」を予定表に追加したにゃ！忘れないようにチェックするにゃ！`);
+  }
+
+  function startEditSchedule(id) {
+    const item = data.schedules.find(s => s.id === id);
+    if (!item) return;
+    editingScheduleId = id;
+    document.getElementById('schType').value = item.type;
+    document.getElementById('schCategory').value = item.category;
+    document.getElementById('schDate').value = item.date;
+    document.getElementById('schAmount').value = item.amount;
+    document.getElementById('schTitle').value = item.title;
+    document.getElementById('scheduleFormTitle').textContent = '予定を編集中';
+    document.getElementById('schSubmitBtn').textContent = '変更を保存';
+    document.getElementById('schCancelEditBtn').style.display = 'block';
+    setMascot('guide', `「${item.title}」を編集中だにゃ。直したら保存を押すにゃ！`);
+  }
+
+  function cancelEditSchedule() {
+    editingScheduleId = null;
+    document.getElementById('scheduleFormTitle').textContent = '予定を追加';
+    document.getElementById('schSubmitBtn').textContent = 'スケジュールに追加';
+    document.getElementById('schCancelEditBtn').style.display = 'none';
+    document.getElementById('schAmount').value = '';
+    document.getElementById('schTitle').value = '';
   }
 
   function toggleSchedule(id) {
@@ -850,9 +1018,65 @@
   }
 
   function deleteSchedule(id) {
+    if (editingScheduleId === id) {
+      cancelEditSchedule();
+    }
     data.schedules = data.schedules.filter(s => s.id !== id);
     saveData();
     renderSchedule();
+  }
+
+  function selectCalendarDate(dateStr) {
+    if (selectedDateStr === dateStr) {
+      selectedDateStr = null;
+    } else {
+      selectedDateStr = dateStr;
+      document.getElementById('schDate').value = dateStr;
+    }
+    renderSchedule();
+  }
+
+  function clearSelectedDate() {
+    selectedDateStr = null;
+    renderSchedule();
+  }
+
+  function renderCalendar(monthSchedules) {
+    const grid = document.getElementById('calendarGrid');
+    const firstDayOfWeek = new Date(currentYear, currentMonth - 1, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth, 0).getDate();
+
+    const byDate = {};
+    monthSchedules.forEach(s => {
+      if (!byDate[s.date]) byDate[s.date] = [];
+      byDate[s.date].push(s);
+    });
+
+    const cells = [];
+    for (let i = 0; i < firstDayOfWeek; i++) {
+      cells.push('<div class="cal-cell empty"></div>');
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateStr = `${currentYear}-${pad(currentMonth)}-${pad(day)}`;
+      const dayItems = byDate[dateStr] || [];
+      const isSelected = selectedDateStr === dateStr;
+      const miniHtml = dayItems.slice(0, 2).map(item => {
+        const sign = item.type === 'income' ? '+' : '-';
+        return `<div class="cal-event-mini ${item.type} ${item.done ? 'done' : ''}">${sign}${escapeHtml(item.title)}</div>`;
+      }).join('');
+      const moreHtml = dayItems.length > 2 ? `<div class="cal-event-mini" style="color:var(--muted);">+${dayItems.length - 2}件</div>` : '';
+
+      cells.push(`
+        <button type="button" class="cal-cell ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${dateStr}')">
+          <span class="cal-day-num">${day}</span>
+          ${miniHtml}
+          ${moreHtml}
+        </button>
+      `);
+    }
+
+    grid.innerHTML = cells.join('');
   }
 
   function checkScheduleMascot() {
@@ -874,13 +1098,13 @@
     const mStr = getCurrentMonthStr();
     document.getElementById('currentMonthLabel').textContent = `${currentYear}年${currentMonth}月`;
 
-    const list = data.schedules
+    const monthList = data.schedules
       .filter(s => s.date.startsWith(mStr))
       .sort((a, b) => a.date.localeCompare(b.date));
 
     let sumIn = 0;
     let sumEx = 0;
-    list.forEach(s => {
+    monthList.forEach(s => {
       if (s.type === 'income') sumIn += Number(s.amount);
       else sumEx += Number(s.amount);
     });
@@ -889,13 +1113,30 @@
     document.getElementById('sumExpense').textContent = yen(sumEx);
     document.getElementById('sumBalance').textContent = yen(sumIn - sumEx);
 
+    renderCalendar(monthList);
+
+    const filterBar = document.getElementById('calFilterBar');
+    const listTitle = document.getElementById('scheduleListTitle');
+    const displayList = selectedDateStr
+      ? monthList.filter(s => s.date === selectedDateStr)
+      : monthList;
+
+    if (selectedDateStr) {
+      filterBar.style.display = 'flex';
+      document.getElementById('calFilterLabel').textContent = `${selectedDateStr} の予定を表示中`;
+      listTitle.textContent = `${selectedDateStr} のスケジュール一覧`;
+    } else {
+      filterBar.style.display = 'none';
+      listTitle.textContent = '今月のスケジュール一覧';
+    }
+
     const wrap = document.getElementById('scheduleList');
-    if (list.length === 0) {
-      wrap.innerHTML = '<div class="empty-msg">この月の予定はまだありません</div>';
+    if (displayList.length === 0) {
+      wrap.innerHTML = '<div class="empty-msg">この日の予定はまだありません</div>';
       return;
     }
 
-    wrap.innerHTML = list.map(s => `
+    wrap.innerHTML = displayList.map(s => `
       <div class="item-row ${s.done ? 'done' : ''}">
         <div class="item-left">
           <button type="button" class="check-btn ${s.done ? 'checked' : ''}" onclick="toggleSchedule(${s.id})">
@@ -908,7 +1149,10 @@
         </div>
         <div class="item-right">
           <div class="item-amount ${s.type}">${s.type === 'income' ? '+' : '-'}${yen(s.amount)}</div>
-          <button type="button" class="btn btn-danger" onclick="deleteSchedule(${s.id})">削除</button>
+          <div class="item-actions">
+            <button type="button" class="btn-mini" onclick="startEditSchedule(${s.id})">編集</button>
+            <button type="button" class="btn btn-danger" onclick="deleteSchedule(${s.id})">削除</button>
+          </div>
         </div>
       </div>
     `).join('');
