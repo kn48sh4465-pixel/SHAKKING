@@ -926,7 +926,7 @@
     const title = document.getElementById('schTitle').value.trim() || category;
 
     if (!date || !amount || amount <= 0) {
-      setMascot('guide', '日付と金額をちゃんと入力してほしいにゃ！');
+      setMascot('normal', '日付と金額をちゃんと入力してほしいにゃ！');
       return;
     }
 
@@ -947,7 +947,7 @@
       document.getElementById('schTitle').value = '';
       saveData();
       renderSchedule();
-      setMascot('guide', `「${title}」の予定を更新したにゃ！確認しておくにゃ！`);
+      setMascot('normal', `「${title}」の予定を更新したにゃ！確認しておくにゃ！`);
       return;
     }
 
@@ -965,7 +965,7 @@
     document.getElementById('schAmount').value = '';
     document.getElementById('schTitle').value = '';
     renderSchedule();
-    setMascot('guide', `「${title}」を予定表に追加したにゃ！忘れないようにチェックするにゃ！`);
+    setMascot('normal', `「${title}」を予定表に追加したにゃ！忘れないようにチェックするにゃ！`);
   }
 
   function startEditSchedule(id) {
@@ -980,7 +980,7 @@
     document.getElementById('scheduleFormTitle').textContent = '予定を編集中';
     document.getElementById('schSubmitBtn').textContent = '変更を保存';
     document.getElementById('schCancelEditBtn').style.display = 'block';
-    setMascot('guide', `「${item.title}」を編集中だにゃ。直したら保存を押すにゃ！`);
+    setMascot('normal', `「${item.title}」を編集中だにゃ。直したら保存を押すにゃ！`);
   }
 
   function cancelEditSchedule() {
@@ -1088,7 +1088,7 @@
     if (expenses.length > 0 && undone.length === 0) {
       setMascot('clear', '今月の支払い全部クリアだにゃ！安心だにゃ！');
     } else if (undone.length > 0) {
-      setMascot('guide', `今月の未払い予定がまだ ${undone.length}件 あるにゃ。確認して進めるにゃ！`);
+      setMascot('normal', `今月の未払い予定がまだ ${undone.length}件 あるにゃ。確認して進めるにゃ！`);
     } else {
       setMascot('normal');
     }
