@@ -718,8 +718,8 @@
 
   <!-- タブ4：ギャンブル資金＆バックアップ -->
   <section id="tab-saved" class="section">
-    <div class="card">
-      <div class="card-title">使わなかったギャンブル資金</div>
+    <div class="card" id="savedFormCard">
+      <div class="card-title" id="savedFormTitle">使わなかったギャンブル資金</div>
       <div class="saved-grid">
         <div class="saved-box">
           <div class="label">今月守れた金額</div>
@@ -745,7 +745,8 @@
           <input type="text" id="savedNote" placeholder="例: 我慢できた、代わりに貯金など">
         </div>
       </div>
-      <button type="button" class="btn btn-primary" onclick="addSaved()">守れた資金を記録</button>
+      <button type="button" class="btn btn-primary" id="savedSubmitBtn" onclick="addSaved()">守れた資金を記録</button>
+      <button type="button" class="btn btn-secondary" id="savedCancelEditBtn" style="display:none; margin-top:6px;" onclick="cancelEditSaved()">編集をキャンセル</button>
     </div>
 
     <div class="card">
@@ -839,6 +840,7 @@
   let currentYear = new Date().getFullYear();
   let currentMonth = new Date().getMonth() + 1; // 1-12
   let editingScheduleId = null;
+  let editingSavedId = null;
   let selectedDateStr = null;
   let debtChart = null;
 
@@ -1325,6 +1327,25 @@
       return;
     }
 
+    if (editingSavedId !== null) {
+      const target = data.savedGamble.find(s => s.id === editingSavedId);
+      if (target) {
+        target.date = date;
+        target.amount = amount;
+        target.note = note;
+      }
+      editingSavedId = null;
+      document.getElementById('savedFormTitle').textContent = '使わなかったギャンブル資金';
+      document.getElementById('savedSubmitBtn').textContent = '守れた資金を記録';
+      document.getElementById('savedCancelEditBtn').style.display = 'none';
+      document.getElementById('savedAmount').value = '';
+      document.getElementById('savedNote').value = '';
+      saveData();
+      renderSaved();
+      setMascot('happy', `「${note}」の記録を更新したにゃ！確認しておくにゃ！`);
+      return;
+    }
+
     data.savedGamble.push({
       id: Date.now(),
       date,
@@ -1338,7 +1359,33 @@
     setMascot('clear', `${yen(amount)} を守れたにゃ！本当にえらいにゃ、この調子だにゃ！`);
   }
 
+  function startEditSaved(id) {
+    const item = data.savedGamble.find(s => s.id === id);
+    if (!item) return;
+    editingSavedId = id;
+    document.getElementById('savedDate').value = item.date;
+    document.getElementById('savedAmount').value = item.amount;
+    document.getElementById('savedNote').value = item.note;
+    document.getElementById('savedFormTitle').textContent = '守れた資金を編集中';
+    document.getElementById('savedSubmitBtn').textContent = '変更を保存';
+    document.getElementById('savedCancelEditBtn').style.display = 'block';
+    document.getElementById('savedFormCard').scrollIntoView({ behavior: 'smooth' });
+    setMascot('normal', `「${item.note}」を編集中だにゃ。直したら保存を押すにゃ！`);
+  }
+
+  function cancelEditSaved() {
+    editingSavedId = null;
+    document.getElementById('savedFormTitle').textContent = '使わなかったギャンブル資金';
+    document.getElementById('savedSubmitBtn').textContent = '守れた資金を記録';
+    document.getElementById('savedCancelEditBtn').style.display = 'none';
+    document.getElementById('savedAmount').value = '';
+    document.getElementById('savedNote').value = '';
+  }
+
   function deleteSaved(id) {
+    if (editingSavedId === id) {
+      cancelEditSaved();
+    }
     data.savedGamble = data.savedGamble.filter(s => s.id !== id);
     saveData();
     renderSaved();
@@ -1371,7 +1418,10 @@
         </div>
         <div class="item-right">
           <div class="item-amount income">+${yen(s.amount)}</div>
-          <button type="button" class="btn btn-danger" onclick="deleteSaved(${s.id})">削除</button>
+          <div class="item-actions">
+            <button type="button" class="btn-mini" onclick="startEditSaved(${s.id})">編集</button>
+            <button type="button" class="btn btn-danger" onclick="deleteSaved(${s.id})">削除</button>
+          </div>
         </div>
       </div>
     `).join('');
