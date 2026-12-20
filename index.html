@@ -972,7 +972,7 @@
   const BAN_START_KEY = 'gamble_ban_start_time';
   const BAN_BEST_KEY = 'gamble_ban_best_record';
 
-  // イラスト設定（ピンチなし・5パターン）
+  // イラスト設定（ピンチなし・6パターン）
   const MASCOT = {
     normal: {
       img: 'kanri.JPG',
@@ -998,6 +998,11 @@
       img: 'shirei.JPG',
       label: '司令部長',
       text: '中央情報局より指示するにゃ！今日も前向きに進めるにゃ！'
+    },
+    warn: {
+      img: 'warn.JPG',
+      label: 'SOS警告',
+      text: 'イエローカードだにゃ！ちょっと待てにゃ、ここで踏みとどまるにゃ！'
     }
   };
 
@@ -1616,7 +1621,7 @@
 
   function triggerBanSOS() {
     const randomSOS = banSosQuotes[Math.floor(Math.random() * banSosQuotes.length)];
-    setMascot('commander', randomSOS);
+    setMascot('warn', randomSOS);
   }
 
   function triggerBanReset() {
