@@ -82,6 +82,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .mascot-img-wrap:active {
+      transform: scale(0.97);
     }
 
     .mascot-img-wrap img {
@@ -530,6 +538,128 @@
       color: var(--accent);
     }
 
+    /* 全ギャンブル禁止カウント（資金守りタブ統合用） */
+    .ban-header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ban-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .ban-rank-badge {
+      display: inline-block;
+      background: linear-gradient(45deg, #d97706, #f59e0b);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .ban-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ban-time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .ban-time-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      line-height: 1.2;
+    }
+
+    .ban-time-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .ban-best-row {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .ban-best-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #047857;
+      background: var(--accent-soft);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .btn-sos {
+      background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .ban-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* モーダル */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .modal-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
     /* バックアップ行 */
     .backup-row {
       display: grid;
@@ -592,7 +722,7 @@
   <!-- 大きめキャラクター表示 -->
   <div class="mascot-card">
     <div class="mascot-badge" id="mascotMode">通常モード</div>
-    <div class="mascot-img-wrap">
+    <div class="mascot-img-wrap" id="mascotTapArea" onclick="triggerMascotTap()">
       <img id="mascotImg" src="kanri.JPG" alt="ナビゲーター">
     </div>
     <div class="mascot-speech" id="mascotSpeech">
@@ -718,6 +848,43 @@
 
   <!-- タブ4：ギャンブル資金＆バックアップ -->
   <section id="tab-saved" class="section">
+    <div class="card">
+      <div class="card-title">全ギャンブル禁止カウント</div>
+      <div class="ban-header-row">
+        <img class="ban-thumb" src="ber.JPG" alt="グリグリ" onerror="this.onerror=null; this.src='kanri.JPG';">
+        <div>
+          <div style="font-size:0.85rem; font-weight:700;">すべてのギャンブルを卒業する！</div>
+          <div class="ban-rank-badge" id="banRankBadge">見習い禁ギャンブラーだにゃ！</div>
+        </div>
+      </div>
+      <div class="ban-timer-grid">
+        <div class="ban-time-box">
+          <div class="ban-time-num" id="banDays">0</div>
+          <div class="ban-time-label">日</div>
+        </div>
+        <div class="ban-time-box">
+          <div class="ban-time-num" id="banHours">00</div>
+          <div class="ban-time-label">時間</div>
+        </div>
+        <div class="ban-time-box">
+          <div class="ban-time-num" id="banMinutes">00</div>
+          <div class="ban-time-label">分</div>
+        </div>
+        <div class="ban-time-box">
+          <div class="ban-time-num" id="banSeconds">00</div>
+          <div class="ban-time-label">秒</div>
+        </div>
+      </div>
+      <div class="ban-best-row">
+        <span class="ban-best-badge" id="banBestRecord">最高記録: 0日 0時間</span>
+      </div>
+      <button type="button" class="btn btn-sos" onclick="triggerBanSOS()">🚨 今すぐ我慢したい！SOSにゃ</button>
+      <div class="ban-sub-grid">
+        <button type="button" class="btn btn-secondary" onclick="openBanDateModal()">📅 開始日時の調整</button>
+        <button type="button" class="btn btn-secondary" onclick="triggerBanReset()">🔄 やっちゃった（リセット）</button>
+      </div>
+    </div>
+
     <div class="card" id="savedFormCard">
       <div class="card-title" id="savedFormTitle">使わなかったギャンブル資金</div>
       <div class="saved-grid">
@@ -765,6 +932,21 @@
   </section>
 </div>
 
+<!-- 開始日時設定モーダル -->
+<div class="modal" id="banDateModal">
+  <div class="modal-content">
+    <div class="modal-title">禁ギャンブル開始日時の変更</div>
+    <div class="form-group">
+      <label class="field-label" for="banStartDateInput">開始日時</label>
+      <input type="datetime-local" id="banStartDateInput">
+    </div>
+    <div class="modal-buttons">
+      <button type="button" class="btn btn-secondary" onclick="closeBanDateModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveBanStartDate()">保存する</button>
+    </div>
+  </div>
+</div>
+
 <!-- 下部ナビ -->
 <nav class="bottom-nav">
   <button type="button" class="active" data-tab="schedule" onclick="switchTab('schedule')">
@@ -787,6 +969,8 @@
 
 <script>
   const STORAGE_KEY = 'money_debt_tracker_v1';
+  const BAN_START_KEY = 'gamble_ban_start_time';
+  const BAN_BEST_KEY = 'gamble_ban_best_record';
 
   // イラスト設定（ピンチなし・5パターン）
   const MASCOT = {
@@ -817,6 +1001,39 @@
     }
   };
 
+  // 全ギャンブル禁止カウント用セリフ（語尾「にゃ」）
+  const banPraiseQuotes = [
+    "ギャンブル全部我慢して本当にえらいにゃ！今日も誘惑に勝ててすごいぞにゃ！",
+    "競馬も競輪も競艇もパチンコも近寄らなかったにゃね！誇っていいにゃ！",
+    "今日もすべてのギャンブルをスルーできたにゃ！その調子だにゃ！",
+    "買わない選択ができただけで100点満点だにゃ♪本当にえらいにゃ！",
+    "ちょっとでも『行こうかな』って迷ったのに、思いとどまってえらいにゃ！ハグしてあげたいにゃ♪",
+    "ギャンブルをやめた時間は、絶対にあなたを裏切らないにゃ！",
+    "今日も一歩前進だにゃ！グリグリがずっと見守ってるにゃ！",
+    "ギャンブルに行かないだけで、毎日がこんなに穏やかになるにゃね♪えらいにゃ！",
+    "誘惑に勝つたびに、あなたの心が強くなってるにゃ！",
+    "グリグリ、あなたの頑張りちゃんと見てるにゃ！今日も最高だにゃ！"
+  ];
+
+  const banSosQuotes = [
+    "ちょっと待つにゃ！深呼吸するにゃ！今行ったら今までの努力がもったいないにゃ！",
+    "ギャンブルは、行ったら後悔するって心の中では分かってるはずだにゃ！グリグリと一緒にここで落ち着くにゃ！",
+    "行きたくなったら、まず冷たい水を飲むにゃ！グリグリが応援してるから、今日は踏みとどまるにゃ！",
+    "オッズや出走表・機種情報を見るのをやめて、グリグリとお話しするにゃ！行かないでいてくれたら超嬉しいにゃ！",
+    "我慢できた未来のあなたは、絶対に『行かなくてよかった』って笑顔になってるにゃ！頑張るにゃ！"
+  ];
+
+  const banMilestoneQuotes = {
+    0: "今日からスタートにゃ！すべてのギャンブルから離れて新しい一歩、応援してるにゃ！",
+    1: "丸1日達成だにゃ！最初の24時間を乗り越えたの、本当にえらいにゃ！",
+    3: "3日達成だにゃ！三日坊主の壁をぶち破ってえらいにゃ！自信持つにゃ！",
+    7: "1週間達成だにゃ！ギャンブルなしの1週間、すごすぎるにゃ！超えらいにゃ！",
+    14: "2週間達成だにゃ！習慣が変わり始めてるにゃ！グリグリも感動だにゃ！",
+    30: "1ヶ月達成だにゃ！！全ギャンブル卒業1ヶ月、あなたはもう勝者だにゃ！",
+    50: "50日達成だにゃ！もう完全にギャンブルのない生活が板についてきたにゃ！",
+    100: "100日達成だにゃ！！！伝説級のすごさにゃ！グリグリの自慢のパートナーだにゃ！"
+  };
+
   // 各社ごとの固定カラー（10色）
   const DEBT_COLORS = [
     '#38bdf8', '#f43f5e', '#10b981', '#f59e0b', '#a855f7',
@@ -843,6 +1060,8 @@
   let editingSavedId = null;
   let selectedDateStr = null;
   let debtChart = null;
+  let banStartTime = null;
+  let banBestRecordMs = 0;
 
   function loadData() {
     try {
@@ -882,6 +1101,17 @@
     document.getElementById('mascotSpeech').textContent = customText || m.text;
   }
 
+  function triggerMascotTap() {
+    const activeTab = document.querySelector('nav.bottom-nav button.active')?.dataset.tab;
+    if (activeTab === 'saved') {
+      const quote = banPraiseQuotes[Math.floor(Math.random() * banPraiseQuotes.length)];
+      setMascot('happy', quote);
+    } else {
+      const quote = banPraiseQuotes[Math.floor(Math.random() * banPraiseQuotes.length)];
+      setMascot('normal', quote);
+    }
+  }
+
   function switchTab(tab) {
     document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
@@ -901,7 +1131,14 @@
       setMascot('guide', '各社ごとの折れ線グラフだにゃ。少しずつ下がるのを見るのが楽しみだにゃ！');
     } else if (tab === 'saved') {
       renderSaved();
-      setMascot('commander', '使わなかった資金をどんどん記録するにゃ！その調子で防衛線を死守するにゃ！');
+      updateBanTimer();
+      const diffMs = banStartTime ? Math.max(0, new Date() - banStartTime) : 0;
+      const days = Math.floor(diffMs / (1000 * 3600 * 24));
+      if (banMilestoneQuotes[days]) {
+        setMascot('clear', banMilestoneQuotes[days]);
+      } else {
+        setMascot('commander', '使わなかった資金をどんどん記録するにゃ！全ギャンブル禁止の防衛線を死守するにゃ！');
+      }
     }
   }
 
@@ -1316,6 +1553,107 @@
     renderHistory();
   }
 
+  // 全ギャンブル禁止カウント
+  function initBanTimer() {
+    const storedStart = localStorage.getItem(BAN_START_KEY);
+    const storedBest = localStorage.getItem(BAN_BEST_KEY);
+
+    if (storedStart) {
+      banStartTime = new Date(storedStart);
+    } else {
+      banStartTime = new Date();
+      localStorage.setItem(BAN_START_KEY, banStartTime.toISOString());
+    }
+
+    if (storedBest) {
+      banBestRecordMs = parseInt(storedBest, 10) || 0;
+    }
+
+    updateBanTimer();
+    setInterval(updateBanTimer, 1000);
+  }
+
+  function getBanRank(days) {
+    if (days < 1) return "見習い禁ギャンブラーだにゃ！";
+    if (days < 3) return "全ギャンブルを我慢中だにゃ！";
+    if (days < 7) return "三日坊主を超えたツワモノだにゃ！";
+    if (days < 14) return "1週間突破！我慢の天才だにゃ！";
+    if (days < 30) return "鋼の意志を持つパートナーだにゃ！";
+    if (days < 60) return "1ヶ月超え！脱ギャンブルマスターにゃ！";
+    if (days < 100) return "ギャンブルなんて過去の遺物だにゃ！";
+    return "伝説のグリグリの相棒だにゃ！";
+  }
+
+  function updateBanTimer() {
+    if (!banStartTime) return;
+
+    const now = new Date();
+    let diffMs = now - banStartTime;
+    if (diffMs < 0) diffMs = 0;
+
+    if (diffMs > banBestRecordMs) {
+      banBestRecordMs = diffMs;
+      localStorage.setItem(BAN_BEST_KEY, String(banBestRecordMs));
+    }
+
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('banDays').textContent = String(days);
+    document.getElementById('banHours').textContent = pad(hours);
+    document.getElementById('banMinutes').textContent = pad(minutes);
+    document.getElementById('banSeconds').textContent = pad(seconds);
+
+    document.getElementById('banRankBadge').textContent = getBanRank(days);
+
+    const bestDays = Math.floor(banBestRecordMs / (1000 * 3600 * 24));
+    const bestHours = Math.floor((banBestRecordMs % (1000 * 3600 * 24)) / (1000 * 3600));
+    document.getElementById('banBestRecord').textContent = `最高記録: ${bestDays}日 ${bestHours}時間`;
+  }
+
+  function triggerBanSOS() {
+    const randomSOS = banSosQuotes[Math.floor(Math.random() * banSosQuotes.length)];
+    setMascot('commander', randomSOS);
+  }
+
+  function triggerBanReset() {
+    const ok = confirm("ギャンブル、やっちゃったにゃ？\n嘘をつかずにリセットして、またグリグリと一緒に今日から出直すにゃ？");
+    if (ok) {
+      banStartTime = new Date();
+      localStorage.setItem(BAN_START_KEY, banStartTime.toISOString());
+      updateBanTimer();
+      setMascot('guide', '大丈夫にゃ！失敗は次に活かせばいいにゃ。気を取り直して、今日からまた再スタートだにゃ！');
+    }
+  }
+
+  function openBanDateModal() {
+    const modal = document.getElementById('banDateModal');
+    const input = document.getElementById('banStartDateInput');
+    if (banStartTime) {
+      const tzoffset = (new Date()).getTimezoneOffset() * 60000;
+      const localISOTime = (new Date(banStartTime - tzoffset)).toISOString().slice(0, -1);
+      input.value = localISOTime.substring(0, 16);
+    }
+    modal.style.display = 'flex';
+  }
+
+  function closeBanDateModal() {
+    document.getElementById('banDateModal').style.display = 'none';
+  }
+
+  function saveBanStartDate() {
+    const input = document.getElementById('banStartDateInput').value;
+    if (!input) return;
+    banStartTime = new Date(input);
+    localStorage.setItem(BAN_START_KEY, banStartTime.toISOString());
+    updateBanTimer();
+    closeBanDateModal();
+    setMascot('happy', '開始日時を更新したにゃ！この調子で記録を伸ばすにゃ！');
+  }
+
   // 使わなかったギャンブル資金
   function addSaved() {
     const date = document.getElementById('savedDate').value;
@@ -1476,6 +1814,7 @@
     document.getElementById('savedDate').value = todayStr;
     document.getElementById('snapshotMonth').value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}`;
 
+    initBanTimer();
     renderSchedule();
     renderDebtInputs();
     renderSaved();
