@@ -385,6 +385,18 @@
       gap: 8px;
     }
 
+    .item-row.income {
+      background: rgba(2, 132, 199, 0.06);
+      border-color: rgba(2, 132, 199, 0.25);
+      border-left: 4px solid var(--blue);
+    }
+
+    .item-row.expense {
+      background: rgba(225, 29, 72, 0.06);
+      border-color: rgba(225, 29, 72, 0.25);
+      border-left: 4px solid var(--danger);
+    }
+
     .item-row.done {
       opacity: 0.65;
       border-color: rgba(5, 150, 105, 0.45);
@@ -1044,15 +1056,15 @@
     <span class="icon">📅</span>
     <span>予定表</span>
   </button>
-  <button type="button" data-tab="debts" onclick="switchTab('debts')">
+  <button type="button" class="data-tab" data-tab="debts" onclick="switchTab('debts')">
     <span class="icon">📝</span>
     <span>借金10社</span>
   </button>
-  <button type="button" data-tab="graph" onclick="switchTab('graph')">
+  <button type="button" class="data-tab" data-tab="graph" onclick="switchTab('graph')">
     <span class="icon">📈</span>
     <span>グラフ</span>
   </button>
-  <button type="button" data-tab="saved" onclick="switchTab('saved')">
+  <button type="button" class="data-tab" data-tab="saved" onclick="switchTab('saved')">
     <span class="icon">🛡️</span>
     <span>資金守り</span>
   </button>
@@ -1318,7 +1330,7 @@
 
   function closeScheduleEditModal() {
     editingScheduleId = null;
-    document.getElementById('scheduleEditModal').style.display = 'none';
+    document.getElementById('scheduleEditModal').style.display = 'flex' ? 'none' : 'none';
   }
 
   function saveEditedSchedule() {
@@ -1505,7 +1517,7 @@
     wrap.innerHTML = displayList.map(s => {
       const tagLabel = s.type === 'income' ? '収入' : '支出';
       return `
-      <div class="item-row ${s.done ? 'done' : ''}">
+      <div class="item-row ${s.type} ${s.done ? 'done' : ''}">
         <div class="item-left">
           <button type="button" class="check-btn ${s.done ? 'checked' : ''}" onclick="toggleSchedule(${s.id})">
             ${s.done ? '✓' : ''}
