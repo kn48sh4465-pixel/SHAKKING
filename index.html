@@ -947,6 +947,74 @@
   </div>
 </div>
 
+<!-- 予定編集モーダル -->
+<div class="modal" id="scheduleEditModal">
+  <div class="modal-content">
+    <div class="modal-title">予定を編集</div>
+    <div class="form-grid">
+      <div>
+        <label class="field-label" for="editSchType">種別</label>
+        <select id="editSchType">
+          <option value="expense">支払い（支出）</option>
+          <option value="income">収入（給料・バイト）</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="editSchCategory">カテゴリ</label>
+        <select id="editSchCategory">
+          <option value="借金返済">借金返済</option>
+          <option value="光熱費">光熱費</option>
+          <option value="電話代">電話代</option>
+          <option value="給料">給料</option>
+          <option value="バイト代">バイト代</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+      <div class="full">
+        <label class="field-label" for="editSchDate">日付</label>
+        <input type="date" id="editSchDate">
+      </div>
+      <div class="full">
+        <label class="field-label" for="editSchAmount">金額（円）</label>
+        <input type="number" id="editSchAmount" min="0">
+      </div>
+      <div class="full">
+        <label class="field-label" for="editSchTitle">内容・メモ</label>
+        <input type="text" id="editSchTitle">
+      </div>
+    </div>
+    <div class="modal-buttons">
+      <button type="button" class="btn btn-secondary" onclick="closeScheduleEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveEditedSchedule()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- 守れた資金編集モーダル -->
+<div class="modal" id="savedEditModal">
+  <div class="modal-content">
+    <div class="modal-title">守れた資金を編集</div>
+    <div class="form-grid">
+      <div class="full">
+        <label class="field-label" for="editSavedDate">日付</label>
+        <input type="date" id="editSavedDate">
+      </div>
+      <div class="full">
+        <label class="field-label" for="editSavedAmount">使わなかった額（円）</label>
+        <input type="number" id="editSavedAmount" min="0">
+      </div>
+      <div class="full">
+        <label class="field-label" for="editSavedNote">メモ</label>
+        <input type="text" id="editSavedNote">
+      </div>
+    </div>
+    <div class="modal-buttons">
+      <button type="button" class="btn btn-secondary" onclick="closeSavedEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveEditedSaved()">保存する</button>
+    </div>
+  </div>
+</div>
+
 <!-- 下部ナビ -->
 <nav class="bottom-nav">
   <button type="button" class="active" data-tab="schedule" onclick="switchTab('schedule')">
@@ -1216,15 +1284,46 @@
     const item = data.schedules.find(s => s.id === id);
     if (!item) return;
     editingScheduleId = id;
-    document.getElementById('schType').value = item.type;
-    document.getElementById('schCategory').value = item.category;
-    document.getElementById('schDate').value = item.date;
-    document.getElementById('schAmount').value = item.amount;
-    document.getElementById('schTitle').value = item.title;
-    document.getElementById('scheduleFormTitle').textContent = '予定を編集中';
-    document.getElementById('schSubmitBtn').textContent = '変更を保存';
-    document.getElementById('schCancelEditBtn').style.display = 'block';
+    document.getElementById('editSchType').value = item.type;
+    document.getElementById('editSchCategory').value = item.category;
+    document.getElementById('editSchDate').value = item.date;
+    document.getElementById('editSchAmount').value = item.amount;
+    document.getElementById('editSchTitle').value = item.title;
+    document.getElementById('scheduleEditModal').style.display = 'flex';
     setMascot('normal', `「${item.title}」を編集中だにゃ。直したら保存を押すにゃ！`);
+  }
+
+  function closeScheduleEditModal() {
+    editingScheduleId = null;
+    document.getElementById('scheduleEditModal').style.display = 'none';
+  }
+
+  function saveEditedSchedule() {
+    if (editingScheduleId === null) return;
+    const type = document.getElementById('editSchType').value;
+    const category = document.getElementById('editSchCategory').value;
+    const date = document.getElementById('editSchDate').value;
+    const amount = Number(document.getElementById('editSchAmount').value);
+    const title = document.getElementById('editSchTitle').value.trim() || category;
+
+    if (!date || !amount || amount <= 0) {
+      setMascot('normal', '日付と金額をちゃんと入力してほしいにゃ！');
+      return;
+    }
+
+    const target = data.schedules.find(s => s.id === editingScheduleId);
+    if (target) {
+      target.type = type;
+      target.category = category;
+      target.date = date;
+      target.amount = amount;
+      target.title = title;
+    }
+
+    saveData();
+    closeScheduleEditModal();
+    renderSchedule();
+    setMascot('normal', `「${title}」の予定を更新したにゃ！確認しておくにゃ！`);
   }
 
   function cancelEditSchedule() {
@@ -1706,14 +1805,40 @@
     const item = data.savedGamble.find(s => s.id === id);
     if (!item) return;
     editingSavedId = id;
-    document.getElementById('savedDate').value = item.date;
-    document.getElementById('savedAmount').value = item.amount;
-    document.getElementById('savedNote').value = item.note;
-    document.getElementById('savedFormTitle').textContent = '守れた資金を編集中';
-    document.getElementById('savedSubmitBtn').textContent = '変更を保存';
-    document.getElementById('savedCancelEditBtn').style.display = 'block';
-    document.getElementById('savedFormCard').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('editSavedDate').value = item.date;
+    document.getElementById('editSavedAmount').value = item.amount;
+    document.getElementById('editSavedNote').value = item.note;
+    document.getElementById('savedEditModal').style.display = 'flex';
     setMascot('normal', `「${item.note}」を編集中だにゃ。直したら保存を押すにゃ！`);
+  }
+
+  function closeSavedEditModal() {
+    editingSavedId = null;
+    document.getElementById('savedEditModal').style.display = 'none';
+  }
+
+  function saveEditedSaved() {
+    if (editingSavedId === null) return;
+    const date = document.getElementById('editSavedDate').value;
+    const amount = Number(document.getElementById('editSavedAmount').value);
+    const note = document.getElementById('editSavedNote').value.trim() || 'ギャンブル資金を温存';
+
+    if (!date || !amount || amount <= 0) {
+      setMascot('guide', '日付と守れた金額を入力してほしいにゃ！');
+      return;
+    }
+
+    const target = data.savedGamble.find(s => s.id === editingSavedId);
+    if (target) {
+      target.date = date;
+      target.amount = amount;
+      target.note = note;
+    }
+
+    saveData();
+    closeSavedEditModal();
+    renderSaved();
+    setMascot('happy', `「${note}」の記録を更新したにゃ！確認しておくにゃ！`);
   }
 
   function cancelEditSaved() {
