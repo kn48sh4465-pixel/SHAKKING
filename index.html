@@ -303,6 +303,17 @@
       font-weight: 600;
       cursor: pointer;
       width: auto;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-mini.copied {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-mini.copy-failed {
+      background: var(--danger);
+      color: #ffffff;
     }
 
     /* フォーム */
@@ -1084,7 +1095,7 @@
     <div class="card">
       <div class="card-title">
         <span>資金割り振り一覧（累計付き）</span>
-        <button type="button" class="btn-mini" onclick="copyAllocationForLine()">LINE用コピー</button>
+        <button type="button" class="btn-mini" id="lineCopyBtn" onclick="copyAllocationForLine()">LINE用コピー</button>
       </div>
       <div class="list" id="allocList"></div>
     </div>
@@ -1338,6 +1349,7 @@
   let debtChart = null;
   let banStartTime = null;
   let banBestRecordMs = 0;
+  let lineCopyTimer = null;
 
   function loadData() {
     try {
@@ -2292,6 +2304,28 @@
     setMascot('happy', `給料日テンプレを ${cleaned.length}件 で保存したにゃ！`);
   }
 
+  function showLineCopyFeedback(state) {
+    const btn = document.getElementById('lineCopyBtn');
+    if (!btn) return;
+    if (lineCopyTimer) {
+      clearTimeout(lineCopyTimer);
+      lineCopyTimer = null;
+    }
+    btn.classList.remove('copied', 'copy-failed');
+    if (state === 'success') {
+      btn.textContent = '✓ コピーしました';
+      btn.classList.add('copied');
+    } else {
+      btn.textContent = 'コピー失敗';
+      btn.classList.add('copy-failed');
+    }
+    lineCopyTimer = setTimeout(() => {
+      btn.textContent = 'LINE用コピー';
+      btn.classList.remove('copied', 'copy-failed');
+      lineCopyTimer = null;
+    }, 2000);
+  }
+
   function copyAllocationForLine() {
     const mStr = getAllocMonthStr();
     const list = getAllocListForMonth(mStr);
@@ -2313,24 +2347,51 @@
     const fallbackCopy = () => {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      document.execCommand('copy');
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
       document.body.removeChild(ta);
+      return ok;
+    };
+
+    const onSuccess = () => {
+      showLineCopyFeedback('success');
+      setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+    };
+
+    const onFail = () => {
+      showLineCopyFeedback('fail');
+      setMascot('warn', 'コピーに失敗したにゃ…もう一回押すか、画面を確認してほしいにゃ！');
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+        onSuccess();
       }).catch(() => {
-        fallbackCopy();
-        setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+        if (fallbackCopy()) {
+          onSuccess();
+        } else {
+          onFail();
+        }
       });
     } else {
-      fallbackCopy();
-      setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+      if (fallbackCopy()) {
+        onSuccess();
+      } else {
+        onFail();
+      }
     }
   }
 
