@@ -1084,6 +1084,7 @@
     <div class="card">
       <div class="card-title">
         <span>資金割り振り一覧（累計付き）</span>
+        <button type="button" class="btn-mini" onclick="copyAllocationForLine()">LINE用コピー</button>
       </div>
       <div class="list" id="allocList"></div>
     </div>
@@ -2289,6 +2290,48 @@
     saveData();
     closeTemplateEditModal();
     setMascot('happy', `給料日テンプレを ${cleaned.length}件 で保存したにゃ！`);
+  }
+
+  function copyAllocationForLine() {
+    const mStr = getAllocMonthStr();
+    const list = getAllocListForMonth(mStr);
+    if (list.length === 0) {
+      setMascot('guide', 'コピーする割り振り項目がないにゃ！');
+      return;
+    }
+    let running = 0;
+    const lines = [`【${allocYear}年${allocMonth}月 資金割り振り】`];
+    list.forEach(item => {
+      running += Number(item.amount || 0);
+      const mark = item.done ? '✓' : '・';
+      lines.push(`${mark} ${item.name} ${yen(item.amount)}（累計 ${yen(running)}）`);
+    });
+    lines.push('------------------');
+    lines.push(`合計：${yen(running)}`);
+    const text = lines.join('\n');
+
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+      }).catch(() => {
+        fallbackCopy();
+        setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+      });
+    } else {
+      fallbackCopy();
+      setMascot('happy', 'LINE用テキストをコピーしたにゃ！そのまま貼り付けるにゃ！');
+    }
   }
 
   function renderAllocations() {
