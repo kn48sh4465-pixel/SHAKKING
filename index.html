@@ -657,6 +657,84 @@
       gap: 8px;
     }
 
+    /* 給料日割り振りタブ */
+    .alloc-total-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .alloc-total-box .label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .alloc-total-box .amount {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .alloc-tpl-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .alloc-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .alloc-row.done {
+      opacity: 0.65;
+      border-color: rgba(5, 150, 105, 0.45);
+    }
+
+    .alloc-row.done .item-title,
+    .alloc-row.done .alloc-amt {
+      text-decoration: line-through;
+    }
+
+    .alloc-running {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .alloc-amt {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tpl-edit-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr 104px auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tpl-edit-row input {
+      padding: 8px;
+      font-size: 0.88rem;
+    }
+
     /* モーダル */
     .modal {
       display: none;
@@ -679,6 +757,8 @@
       width: 100%;
       max-width: 380px;
       padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .modal-title {
@@ -712,7 +792,7 @@
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 100;
     }
@@ -965,6 +1045,49 @@
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
     </div>
   </section>
+
+  <!-- タブ5：給料日割り振り -->
+  <section id="tab-alloc" class="section">
+    <div class="card">
+      <div class="month-nav">
+        <button type="button" onclick="changeAllocMonth(-1)">＜ 前月</button>
+        <div class="month-label" id="allocMonthLabel">2026年12月</div>
+        <button type="button" onclick="changeAllocMonth(1)">翌月 ＞</button>
+      </div>
+
+      <div class="alloc-total-box">
+        <div class="label">割り振り合計（累計）</div>
+        <div class="amount" id="allocTotalDisplay">¥0</div>
+      </div>
+
+      <div class="alloc-tpl-actions">
+        <button type="button" class="btn btn-primary" onclick="applySalaryTemplate()">給料日テンプレ読込</button>
+        <button type="button" class="btn btn-secondary" onclick="openTemplateEditModal()">テンプレを編集</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">割り振り項目を追加</div>
+      <div class="form-grid">
+        <div class="full">
+          <label class="field-label">項目名</label>
+          <input type="text" id="allocName" placeholder="例: 固定費、アイフル、電気代など">
+        </div>
+        <div class="full">
+          <label class="field-label">金額（円）</label>
+          <input type="number" id="allocAmount" placeholder="例: 28000" min="0">
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="addAllocation()">割り振りに追加</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>資金割り振り一覧（累計付き）</span>
+      </div>
+      <div class="list" id="allocList"></div>
+    </div>
+  </section>
 </div>
 
 <!-- 開始日時設定モーダル -->
@@ -1050,6 +1173,40 @@
   </div>
 </div>
 
+<!-- 給料日テンプレ編集モーダル -->
+<div class="modal" id="salaryTemplateModal">
+  <div class="modal-content">
+    <div class="modal-title">給料日テンプレート編集</div>
+    <div id="templateRowsWrap"></div>
+    <button type="button" class="btn btn-secondary" style="margin-top:6px;" onclick="addTemplateRow()">＋ 項目を増やす</button>
+    <div class="modal-buttons">
+      <button type="button" class="btn btn-secondary" onclick="closeTemplateEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveSalaryTemplate()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- 割り振り項目編集モーダル -->
+<div class="modal" id="allocEditModal">
+  <div class="modal-content">
+    <div class="modal-title">割り振り項目を編集</div>
+    <div class="form-grid">
+      <div class="full">
+        <label class="field-label" for="editAllocName">項目名</label>
+        <input type="text" id="editAllocName">
+      </div>
+      <div class="full">
+        <label class="field-label" for="editAllocAmount">金額（円）</label>
+        <input type="number" id="editAllocAmount" min="0">
+      </div>
+    </div>
+    <div class="modal-buttons">
+      <button type="button" class="btn btn-secondary" onclick="closeAllocEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveEditedAllocation()">保存する</button>
+    </div>
+  </div>
+</div>
+
 <!-- 下部ナビ -->
 <nav class="bottom-nav">
   <button type="button" class="active" data-tab="schedule" onclick="switchTab('schedule')">
@@ -1067,6 +1224,10 @@
   <button type="button" class="data-tab" data-tab="saved" onclick="switchTab('saved')">
     <span class="icon">🛡️</span>
     <span>資金守り</span>
+  </button>
+  <button type="button" class="data-tab" data-tab="alloc" onclick="switchTab('alloc')">
+    <span class="icon">💰</span>
+    <span>割り振り</span>
   </button>
 </nav>
 
@@ -1157,15 +1318,21 @@
       schedules: [],
       debts: debts,
       debtHistory: [], // { month: '2026-12', balances: [n0..n9], total: sum }
-      savedGamble: []  // { id, date, amount, note }
+      savedGamble: [], // { id, date, amount, note }
+      allocations: {}, // { '2026-12': [{ id, name, amount, done }] }
+      salaryTemplate: [] // [{ name, amount }]
     };
   }
 
   let data = loadData();
   let currentYear = new Date().getFullYear();
   let currentMonth = new Date().getMonth() + 1; // 1-12
+  let allocYear = new Date().getFullYear();
+  let allocMonth = new Date().getMonth() + 1; // 1-12
   let editingScheduleId = null;
   let editingSavedId = null;
+  let editingAllocId = null;
+  let draftTemplateRows = [];
   let selectedDateStr = null;
   let debtChart = null;
   let banStartTime = null;
@@ -1176,11 +1343,18 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultData();
       const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed.debts) || parsed.debts.length !== 10) {
-        const base = createDefaultData();
-        return { ...base, ...parsed, debts: base.debts };
+      const base = createDefaultData();
+      const merged = { ...base, ...parsed };
+      if (!Array.isArray(merged.debts) || merged.debts.length !== 10) {
+        merged.debts = base.debts;
       }
-      return parsed;
+      if (!merged.allocations || typeof merged.allocations !== 'object') {
+        merged.allocations = {};
+      }
+      if (!Array.isArray(merged.salaryTemplate)) {
+        merged.salaryTemplate = [];
+      }
+      return merged;
     } catch (e) {
       return createDefaultData();
     }
@@ -1200,6 +1374,10 @@
 
   function getCurrentMonthStr() {
     return `${currentYear}-${pad(currentMonth)}`;
+  }
+
+  function getAllocMonthStr() {
+    return `${allocYear}-${pad(allocMonth)}`;
   }
 
   function setMascot(mode, customText) {
@@ -1247,6 +1425,9 @@
       } else {
         setMascot('commander', '使わなかった資金をどんどん記録するにゃ！全ギャンブル禁止の防衛線を死守するにゃ！');
       }
+    } else if (tab === 'alloc') {
+      renderAllocations();
+      setMascot('commander', '給料日の資金割り振りだにゃ！テンプレ読込や項目追加で累計を確認するにゃ！');
     }
   }
 
@@ -1933,6 +2114,224 @@
     `).join('');
   }
 
+  // 給料日割り振り
+  function changeAllocMonth(diff) {
+    allocMonth += diff;
+    if (allocMonth > 12) {
+      allocMonth = 1;
+      allocYear++;
+    } else if (allocMonth < 1) {
+      allocMonth = 12;
+      allocYear--;
+    }
+    renderAllocations();
+  }
+
+  function getAllocListForMonth(mStr) {
+    if (!Array.isArray(data.allocations[mStr])) {
+      data.allocations[mStr] = [];
+    }
+    return data.allocations[mStr];
+  }
+
+  function addAllocation() {
+    const name = document.getElementById('allocName').value.trim();
+    const amount = Number(document.getElementById('allocAmount').value);
+    if (!name || !amount || amount <= 0) {
+      setMascot('normal', '項目名と金額をちゃんと入力してほしいにゃ！');
+      return;
+    }
+    const mStr = getAllocMonthStr();
+    const list = getAllocListForMonth(mStr);
+    list.push({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      name,
+      amount,
+      done: false
+    });
+    saveData();
+    document.getElementById('allocName').value = '';
+    document.getElementById('allocAmount').value = '';
+    renderAllocations();
+    setMascot('normal', `「${name}」を割り振りに追加したにゃ！`);
+  }
+
+  function toggleAllocation(id) {
+    const mStr = getAllocMonthStr();
+    const list = getAllocListForMonth(mStr);
+    const target = list.find(item => item.id === id);
+    if (!target) return;
+    target.done = !target.done;
+    saveData();
+    renderAllocations();
+  }
+
+  function startEditAllocation(id) {
+    const mStr = getAllocMonthStr();
+    const list = getAllocListForMonth(mStr);
+    const target = list.find(item => item.id === id);
+    if (!target) return;
+    editingAllocId = id;
+    document.getElementById('editAllocName').value = target.name;
+    document.getElementById('editAllocAmount').value = target.amount;
+    document.getElementById('allocEditModal').style.display = 'flex';
+  }
+
+  function closeAllocEditModal() {
+    editingAllocId = null;
+    document.getElementById('allocEditModal').style.display = 'none';
+  }
+
+  function saveEditedAllocation() {
+    if (editingAllocId === null) return;
+    const name = document.getElementById('editAllocName').value.trim();
+    const amount = Number(document.getElementById('editAllocAmount').value);
+    if (!name || !amount || amount <= 0) {
+      setMascot('normal', '項目名と金額をちゃんと入力してほしいにゃ！');
+      return;
+    }
+    const mStr = getAllocMonthStr();
+    const list = getAllocListForMonth(mStr);
+    const target = list.find(item => item.id === editingAllocId);
+    if (target) {
+      target.name = name;
+      target.amount = amount;
+    }
+    saveData();
+    closeAllocEditModal();
+    renderAllocations();
+    setMascot('happy', `「${name}」を更新したにゃ！`);
+  }
+
+  function deleteAllocation(id) {
+    const mStr = getAllocMonthStr();
+    data.allocations[mStr] = getAllocListForMonth(mStr).filter(item => item.id !== id);
+    saveData();
+    renderAllocations();
+  }
+
+  function applySalaryTemplate() {
+    if (!Array.isArray(data.salaryTemplate) || data.salaryTemplate.length === 0) {
+      setMascot('guide', 'まだ給料日テンプレが空だにゃ！「テンプレを編集」から作っておくにゃ！');
+      return;
+    }
+    const mStr = getAllocMonthStr();
+    const existing = getAllocListForMonth(mStr);
+    if (existing.length > 0) {
+      const ok = confirm(`${allocYear}年${allocMonth}月の割り振り一覧を、給料日テンプレで上書きするにゃ？`);
+      if (!ok) return;
+    }
+    data.allocations[mStr] = data.salaryTemplate.map((t, idx) => ({
+      id: Date.now() + idx,
+      name: t.name,
+      amount: Number(t.amount || 0),
+      done: false
+    }));
+    saveData();
+    renderAllocations();
+    setMascot('happy', `${allocYear}年${allocMonth}月に給料日テンプレを読み込んだにゃ！`);
+  }
+
+  function openTemplateEditModal() {
+    draftTemplateRows = (data.salaryTemplate || []).map(t => ({
+      name: t.name || '',
+      amount: Number(t.amount || 0)
+    }));
+    if (draftTemplateRows.length === 0) {
+      draftTemplateRows.push({ name: '', amount: 0 });
+    }
+    renderTemplateRows();
+    document.getElementById('salaryTemplateModal').style.display = 'flex';
+  }
+
+  function closeTemplateEditModal() {
+    document.getElementById('salaryTemplateModal').style.display = 'none';
+  }
+
+  function renderTemplateRows() {
+    const wrap = document.getElementById('templateRowsWrap');
+    wrap.innerHTML = draftTemplateRows.map((row, idx) => `
+      <div class="tpl-edit-row">
+        <input type="text" placeholder="項目名" value="${escapeHtml(row.name)}" onchange="updateDraftTemplateRow(${idx}, 'name', this.value)">
+        <input type="number" placeholder="金額" min="0" value="${row.amount || ''}" onchange="updateDraftTemplateRow(${idx}, 'amount', this.value)">
+        <button type="button" class="btn btn-danger" onclick="removeTemplateRow(${idx})">削除</button>
+      </div>
+    `).join('');
+  }
+
+  function updateDraftTemplateRow(idx, field, val) {
+    if (!draftTemplateRows[idx]) return;
+    if (field === 'name') {
+      draftTemplateRows[idx].name = val;
+    } else {
+      draftTemplateRows[idx].amount = Math.max(0, Number(val || 0));
+    }
+  }
+
+  function addTemplateRow() {
+    draftTemplateRows.push({ name: '', amount: 0 });
+    renderTemplateRows();
+  }
+
+  function removeTemplateRow(idx) {
+    draftTemplateRows.splice(idx, 1);
+    if (draftTemplateRows.length === 0) {
+      draftTemplateRows.push({ name: '', amount: 0 });
+    }
+    renderTemplateRows();
+  }
+
+  function saveSalaryTemplate() {
+    const cleaned = draftTemplateRows
+      .map(r => ({ name: String(r.name || '').trim(), amount: Math.max(0, Number(r.amount || 0)) }))
+      .filter(r => r.name !== '' && r.amount > 0);
+    data.salaryTemplate = cleaned;
+    saveData();
+    closeTemplateEditModal();
+    setMascot('happy', `給料日テンプレを ${cleaned.length}件 で保存したにゃ！`);
+  }
+
+  function renderAllocations() {
+    const mStr = getAllocMonthStr();
+    document.getElementById('allocMonthLabel').textContent = `${allocYear}年${allocMonth}月`;
+    const list = getAllocListForMonth(mStr);
+
+    let running = 0;
+    const wrap = document.getElementById('allocList');
+
+    if (list.length === 0) {
+      document.getElementById('allocTotalDisplay').textContent = yen(0);
+      wrap.innerHTML = '<div class="empty-msg">この月の割り振り項目はまだありません</div>';
+      return;
+    }
+
+    wrap.innerHTML = list.map(item => {
+      running += Number(item.amount || 0);
+      return `
+        <div class="alloc-row ${item.done ? 'done' : ''}">
+          <div class="item-left">
+            <button type="button" class="check-btn ${item.done ? 'checked' : ''}" onclick="toggleAllocation(${item.id})">
+              ${item.done ? '✓' : ''}
+            </button>
+            <div class="item-info">
+              <div class="item-title">${escapeHtml(item.name)}</div>
+              <div class="alloc-running">累計: ${yen(running)}</div>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="alloc-amt">${yen(item.amount)}</div>
+            <div class="item-actions">
+              <button type="button" class="btn-mini" onclick="startEditAllocation(${item.id})">編集</button>
+              <button type="button" class="btn btn-danger" onclick="deleteAllocation(${item.id})">削除</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('allocTotalDisplay').textContent = yen(running);
+  }
+
   // バックアップ
   function exportData() {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -1953,11 +2352,18 @@
       try {
         const parsed = JSON.parse(ev.target.result);
         if (!parsed.debts || !Array.isArray(parsed.schedules)) throw new Error('invalid');
-        data = parsed;
+        const base = createDefaultData();
+        data = {
+          ...base,
+          ...parsed,
+          allocations: parsed.allocations && typeof parsed.allocations === 'object' ? parsed.allocations : {},
+          salaryTemplate: Array.isArray(parsed.salaryTemplate) ? parsed.salaryTemplate : []
+        };
         saveData();
         renderSchedule();
         renderDebtInputs();
         renderSaved();
+        renderAllocations();
         setMascot('happy', 'バックアップから復元できたにゃ！');
       } catch (err) {
         setMascot('guide', 'ファイル形式が違うみたいだにゃ。JSONファイルを選んでほしいにゃ！');
@@ -1986,6 +2392,7 @@
     renderSchedule();
     renderDebtInputs();
     renderSaved();
+    renderAllocations();
     checkScheduleMascot();
   })();
 </script>
