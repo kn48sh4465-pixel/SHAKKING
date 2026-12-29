@@ -431,11 +431,19 @@
       color: #881337;
     }
 
+    .ng-cal-cell.today {
+      background: #fef3c7;
+      border: 2.5px solid #d97706;
+      color: #78350f;
+      box-shadow: inset 0 0 0 1px #ffffff;
+    }
+
     .ng-cal-cell.start-day {
-      background: #dcfce7;
-      border-color: #16a34a;
-      border-width: 2px;
-      color: #166534;
+      background: #a7f3d0;
+      border-color: #10b981;
+      border-width: 2.5px;
+      color: #065f46;
+      box-shadow: inset 0 0 0 1px #ffffff;
     }
 
     .ng-cal-cell.milestone-day {
@@ -445,11 +453,6 @@
     .ng-cal-cell.selected-day {
       outline: 2px solid var(--blue);
       outline-offset: 1px;
-    }
-
-    .ng-cal-cell.today {
-      border: 2.5px solid #0f172a;
-      box-shadow: inset 0 0 0 1px #ffffff;
     }
 
     .ng-cal-mark {
@@ -507,11 +510,48 @@
       color: #1e293b;
     }
 
-    .ng-detail-tag.start { background: #dcfce7; color: #166534; }
+    .ng-detail-tag.start { background: #a7f3d0; color: #065f46; }
+    .ng-detail-tag.today { background: #fef3c7; color: #78350f; }
     .ng-detail-tag.milestone { background: rgba(5, 150, 105, 0.16); color: #065f46; }
     .ng-detail-tag.watch { background: #fde2e4; color: #9f1239; }
     .ng-detail-tag.slip { background: rgba(225, 29, 72, 0.16); color: #9f1239; }
     .ng-detail-tag.clean { background: #cfe4f2; color: #1e3a5f; }
+
+    .ng-warn-modal-img {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid #e07a5f;
+      display: block;
+      margin: 0 auto 12px;
+      background: #fde2e4;
+    }
+
+    .ng-warn-reason {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9f1239;
+      background: #fde2e4;
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin: 0 auto 10px;
+      display: inline-block;
+    }
+
+    .ng-warn-quote {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #fffdf7;
+      border: 1px solid var(--ng-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
 
     /* ========================================
        G CIA 大きめマスコット（前のスクショ準拠）
@@ -1213,10 +1253,11 @@
         <button type="button" onclick="changeNgMonth(1)">翌月 ＞</button>
       </div>
       <div class="ng-cal-legend">
-        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#cfe4f2;border:1px solid #9ec5df;"></i>達成日</span>
-        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#dcfce7;border:2px solid #16a34a;"></i>スタート日</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#cfe4f2;border:1px solid #9ec5df;"></i>達成日（過去）</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#a7f3d0;border:2px solid #10b981;"></i>スタート日</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fef3c7;border:2px solid #d97706;"></i>当日</span>
         <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fff;border:2px solid #059669;"></i>30日達成</span>
-        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fde2e4;border:2px solid #e07a5f;"></i>要注意日</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fde2e4;border:2px solid #e07a5f;"></i>要注意日（当日除く）</span>
         <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#d97706;border-radius:50%;"></i>日記</span>
       </div>
       <div class="cal-weekdays">
@@ -1414,6 +1455,17 @@
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAllData(event)">
     </div>
   </section>
+</div>
+
+<!-- 要注意日ポップアップモーダル（アプリ起動時に毎回表示） -->
+<div class="modal" id="ngWarnPopupModal">
+  <div class="modal-content" style="text-align:center;">
+    <div class="modal-title" style="margin-bottom:8px;">⚠️ 注意喚起</div>
+    <div class="ng-warn-reason" id="ngWarnReason">要注意日</div>
+    <img class="ng-warn-modal-img" src="warn.JPG" alt="注意喚起" onerror="this.onerror=null; this.src='kanri.JPG';">
+    <div class="ng-warn-quote" id="ngWarnQuote">ギャンブルの誘惑に負けるなにゃ。ここで踏みとどまるにゃ。</div>
+    <button type="button" class="btn btn-primary" onclick="closeNgWarnPopupModal()">了解したにゃ</button>
+  </div>
 </div>
 
 <!-- 設定モーダル（開始日時・バックアップ） -->
@@ -1641,6 +1693,23 @@
     '比較対象は他人でも昨日でもないにゃ。今日の未接触だけだにゃ。'
   ];
 
+  const WARN_COMMON_AND_SHOUT_QUOTES = [
+    'ギャンブルの誘惑に負けるなにゃ。ここで踏みとどまるにゃ。',
+    '一発逆転なんてないにゃ。今日は絶対に賭けるなにゃ。',
+    'ふざけるなにゃ、ギャンブルの誘惑に負けるなにゃ。画面を閉じろにゃ。',
+    'ここで賭けたらDAY 0だにゃ。誘惑に負けるなにゃ。'
+  ];
+
+  const WARN_MONDAY_QUOTES = [
+    '月曜だにゃ。ギャンブルの誘惑に負けるなにゃ。今日は絶対に行くなにゃ。',
+    '週の始まりだにゃ。競馬も競輪もパチンコも触るなにゃ。'
+  ];
+
+  const WARN_PAYDAY_QUOTES = [
+    '金が入る日だにゃ。ギャンブルに突っ込むなにゃ。先に割り振りを見るにゃ。',
+    '残高があっても賭けるなにゃ。その金は借金と生活費だにゃ。'
+  ];
+
   const JP_HOLIDAYS = new Set([
     '2026-01-01', '2026-01-12', '2026-02-11', '2026-02-23', '2026-03-20',
     '2026-04-29', '2026-05-03', '2026-05-04', '2026-05-05', '2026-05-06',
@@ -1775,14 +1844,40 @@
     return formatDateStr(d);
   }
 
-  function isNgWarnDate(now) {
-    if (now.getDay() === 1) return true;
+  function getNgWarnReasons(now) {
+    const reasons = [];
+    if (now.getDay() === 1) reasons.push('月曜');
     const y = now.getFullYear();
     const m = now.getMonth();
     const todayStr = formatDateStr(now);
     const pay20 = getAdjustedPaydayStr(y, m, 20);
     const pay25 = getAdjustedPaydayStr(y, m, 25);
-    return todayStr === pay20 || todayStr === pay25;
+    if (todayStr === pay20) reasons.push('20日（調整後）');
+    if (todayStr === pay25) reasons.push('25日（調整後）');
+    return reasons;
+  }
+
+  function isNgWarnDate(now) {
+    return getNgWarnReasons(now).length > 0;
+  }
+
+  function openNgWarnPopupIfNeeded() {
+    const now = new Date();
+    const reasons = getNgWarnReasons(now);
+    if (reasons.length === 0) return;
+
+    const pool = [...WARN_COMMON_AND_SHOUT_QUOTES];
+    if (reasons.includes('月曜')) pool.push(...WARN_MONDAY_QUOTES);
+    if (reasons.some(r => r.startsWith('20日') || r.startsWith('25日'))) pool.push(...WARN_PAYDAY_QUOTES);
+
+    const quote = pool[Math.floor(Math.random() * pool.length)];
+    document.getElementById('ngWarnReason').textContent = `要注意日：${reasons.join('・')}`;
+    document.getElementById('ngWarnQuote').textContent = quote;
+    document.getElementById('ngWarnPopupModal').style.display = 'flex';
+  }
+
+  function closeNgWarnPopupModal() {
+    document.getElementById('ngWarnPopupModal').style.display = 'none';
   }
 
   function getNgModeState(days, now) {
@@ -2009,18 +2104,18 @@
       const isPast = dateStr < todayStr;
       const isStart = dateStr === startDateOnly;
       const isSlip = slipDateSet.has(dateStr);
-      const isClean = !isSlip && ((isPast && dateStr > startDateOnly) || isToday);
-      const isWatchDay = dateObj.getDay() === 1 || dateStr === pay20 || dateStr === pay25;
+      const isClean = !isSlip && isPast && dateStr > startDateOnly;
+      const isWatchDay = !isToday && (dateObj.getDay() === 1 || dateStr === pay20 || dateStr === pay25);
       const milestone = getMilestoneDayForDate(dateObj, startObj);
       const hasDiary = diaryDateSet.has(dateStr);
 
       let cls = 'ng-cal-cell';
       if (isSlip) cls += ' slip';
-      else if (isStart) cls += ' start-day';
       else if (isClean) cls += ' clean';
       if (isWatchDay) cls += ' watch-day';
-      if (milestone) cls += ' milestone-day';
       if (isToday) cls += ' today';
+      if (isStart) cls += ' start-day';
+      if (milestone) cls += ' milestone-day';
       if (dateStr === selectedNgDateStr) cls += ' selected-day';
       if (hasDiary) cls += ' has-diary';
 
@@ -2050,9 +2145,10 @@
     const pay20 = getAdjustedPaydayStr(y, m - 1, 20);
     const pay25 = getAdjustedPaydayStr(y, m - 1, 25);
 
+    const isToday = targetStr === todayStr;
     const isStart = targetStr === startDateOnly;
     const isSlip = (ngData.slipDates || []).includes(targetStr);
-    const isClean = !isSlip && ((targetStr < todayStr && targetStr > startDateOnly) || targetStr === todayStr);
+    const isClean = !isSlip && targetStr < todayStr && targetStr > startDateOnly;
     const milestone = getMilestoneDayForDate(dateObj, startObj);
 
     const watchReasons = [];
@@ -2062,10 +2158,11 @@
 
     const tags = [];
     if (isStart) tags.push('<span class="ng-detail-tag start">スタート日</span>');
+    if (isToday) tags.push('<span class="ng-detail-tag today">当日</span>');
     if (milestone) tags.push(`<span class="ng-detail-tag milestone">${milestone}日達成</span>`);
     if (isSlip) tags.push('<span class="ng-detail-tag slip">リセット記録</span>');
     else if (isClean) tags.push('<span class="ng-detail-tag clean">未接触・達成</span>');
-    if (watchReasons.length > 0) tags.push(`<span class="ng-detail-tag watch">要注意日（${watchReasons.join('・')}）</span>`);
+    if (watchReasons.length > 0 && !isToday) tags.push(`<span class="ng-detail-tag watch">要注意日（${watchReasons.join('・')}）</span>`);
 
     const daySchedules = (data.schedules || []).filter(s => s.date === targetStr);
     const dayDiaries = (ngData.diaries || []).filter(item => item.date === targetStr);
@@ -2806,6 +2903,7 @@
     renderSchedule();
     renderDebtInputs();
     renderAllocations();
+    openNgWarnPopupIfNeeded();
   })();
 </script>
 </body>
