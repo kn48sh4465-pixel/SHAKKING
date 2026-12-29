@@ -369,6 +369,7 @@
     }
 
     .ng-cal-cell {
+      position: relative;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -389,9 +390,9 @@
     }
 
     .ng-cal-cell.clean {
-      background: rgba(5, 150, 105, 0.16);
-      border-color: var(--accent);
-      color: #065f46;
+      background: #cfe4f2;
+      border-color: #9ec5df;
+      color: #1e3a5f;
     }
 
     .ng-cal-cell.slip {
@@ -400,9 +401,26 @@
       color: #9f1239;
     }
 
+    .ng-cal-cell.watch-day {
+      border-color: #e07a5f;
+      border-width: 2px;
+    }
+
     .ng-cal-cell.today {
-      outline: 2px solid var(--blue);
-      outline-offset: -2px;
+      border: 2.5px solid #0f172a;
+      box-shadow: inset 0 0 0 1px #ffffff;
+    }
+
+    .ng-cal-cell.has-diary::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d97706;
     }
 
     /* ========================================
@@ -1849,21 +1867,32 @@
 
     const todayStr = getTodayStr();
     const startObj = new Date(ngData.startTime);
-    const startDateOnly = `${startObj.getFullYear()}-${pad(startObj.getMonth() + 1)}-${pad(startObj.getDate())}`;
+    const startDateOnly = formatDateStr(startObj);
+    const diaryDateSet = new Set((ngData.diaries || []).map(d => d.date));
+    const slipDateSet = new Set(ngData.slipDates || []);
+
+    const pay20 = getAdjustedPaydayStr(ngYear, ngMonth - 1, 20);
+    const pay25 = getAdjustedPaydayStr(ngYear, ngMonth - 1, 25);
 
     const cells = [];
     for (let i = 0; i < firstDay; i++) cells.push('<div class="ng-cal-cell empty"></div>');
 
     for (let day = 1; day <= daysInMonth; day++) {
-      const dateStr = `${ngYear}-${pad(ngMonth)}-${pad(day)}`;
+      const dateObj = new Date(ngYear, ngMonth - 1, day);
+      const dateStr = formatDateStr(dateObj);
       const isToday = dateStr === todayStr;
       const isPast = dateStr < todayStr;
-      const isSlip = ngData.slipDates.includes(dateStr);
+      const isSlip = slipDateSet.has(dateStr);
+      const isClean = !isSlip && ((isPast && dateStr > startDateOnly) || isToday);
+      const isWatchDay = dateObj.getDay() === 1 || dateStr === pay20 || dateStr === pay25;
+      const hasDiary = diaryDateSet.has(dateStr);
 
       let cls = 'ng-cal-cell';
       if (isSlip) cls += ' slip';
-      else if (isPast && dateStr >= startDateOnly) cls += ' clean';
+      else if (isClean) cls += ' clean';
+      if (isWatchDay) cls += ' watch-day';
       if (isToday) cls += ' today';
+      if (hasDiary) cls += ' has-diary';
 
       cells.push(`<button type="button" class="${cls}" onclick="selectNgDate('${dateStr}')">${day}</button>`);
     }
@@ -1885,6 +1914,7 @@
     saveNgData();
     document.getElementById('ngDiaryText').value = '';
     renderNgDiaries();
+    renderNgCalendar();
     document.getElementById('ngSpeechBox').textContent = '脳が騒いでも、事実だけ残せば十分だにゃ。';
   }
 
@@ -1892,6 +1922,7 @@
     ngData.diaries = ngData.diaries.filter(d => d.id !== id);
     saveNgData();
     renderNgDiaries();
+    renderNgCalendar();
   }
 
   function renderNgDiaries() {
