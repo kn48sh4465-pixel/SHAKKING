@@ -255,15 +255,26 @@
     }
 
     .ng-hero-avatar {
-      width: 96px;
-      height: 96px;
-      min-width: 96px;
+      width: 144px;
+      height: 144px;
+      min-width: 144px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #ffffff;
       background: #fef3c7;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
       cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      .ng-hero-avatar {
+        width: 120px;
+        height: 120px;
+        min-width: 120px;
+      }
+      .ng-day-big {
+        font-size: 2.1rem;
+      }
     }
 
     .ng-timer-strip {
@@ -362,6 +373,28 @@
       font-family: inherit;
     }
 
+    .ng-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .ng-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ng-legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
     .ng-cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -375,12 +408,14 @@
       border: 1px solid var(--border);
       background: var(--bg);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
+      padding: 2px;
     }
 
     .ng-cal-cell.empty {
@@ -406,15 +441,39 @@
       border-width: 2px;
     }
 
+    .ng-cal-cell.start-day {
+      background: #fef3c7;
+      border-color: #d97706;
+      border-width: 2px;
+      color: #92400e;
+    }
+
+    .ng-cal-cell.milestone-day {
+      box-shadow: inset 0 0 0 2px #059669;
+    }
+
+    .ng-cal-cell.selected-day {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
+
     .ng-cal-cell.today {
       border: 2.5px solid #0f172a;
       box-shadow: inset 0 0 0 1px #ffffff;
     }
 
+    .ng-cal-mark {
+      font-size: 0.56rem;
+      line-height: 1;
+      font-weight: 900;
+      margin-top: 1px;
+      color: #065f46;
+    }
+
     .ng-cal-cell.has-diary::after {
       content: '';
       position: absolute;
-      bottom: 4px;
+      bottom: 3px;
       left: 50%;
       transform: translateX(-50%);
       width: 5px;
@@ -422,6 +481,47 @@
       border-radius: 50%;
       background: #d97706;
     }
+
+    .ng-cal-detail {
+      margin-top: 12px;
+      background: #fffdf7;
+      border: 1px solid var(--ng-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+    }
+
+    .ng-cal-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+
+    .ng-detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ng-detail-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .ng-detail-tag.start { background: #fef3c7; color: #92400e; }
+    .ng-detail-tag.milestone { background: rgba(5, 150, 105, 0.16); color: #065f46; }
+    .ng-detail-tag.watch { background: rgba(224, 122, 95, 0.2); color: #9a3412; }
+    .ng-detail-tag.slip { background: rgba(225, 29, 72, 0.16); color: #9f1239; }
+    .ng-detail-tag.clean { background: #cfe4f2; color: #1e3a5f; }
 
     /* ========================================
        G CIA 大きめマスコット（前のスクショ準拠）
@@ -1147,10 +1247,18 @@
         <div class="month-label" id="ngMonthLabel">2026年12月</div>
         <button type="button" onclick="changeNgMonth(1)">翌月 ＞</button>
       </div>
+      <div class="ng-cal-legend">
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#cfe4f2;border:1px solid #9ec5df;"></i>達成日</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fef3c7;border:2px solid #d97706;"></i>スタート日</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fff;border:2px solid #059669;"></i>30日達成</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#fff;border:2px solid #e07a5f;"></i>要注意日</span>
+        <span class="ng-legend-item"><i class="ng-legend-swatch" style="background:#d97706;border-radius:50%;"></i>日記</span>
+      </div>
       <div class="cal-weekdays">
         <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
       </div>
       <div class="ng-cal-grid" id="ngCalendarGrid"></div>
+      <div class="ng-cal-detail" id="ngCalendarDetail"></div>
     </div>
   </section>
 
@@ -1338,6 +1446,27 @@
       <button type="button" class="btn btn-secondary" onclick="document.getElementById('importFile').click()">JSONから復元</button>
     </div>
     <button type="button" class="btn btn-secondary" onclick="closeNgSettingsModal()">閉じる</button>
+  </div>
+</div>
+
+<!-- 日記編集モーダル -->
+<div class="modal" id="ngDiaryEditModal">
+  <div class="modal-content">
+    <div class="modal-title">日記を編集</div>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div>
+        <label class="field-label" for="editNgDiaryDate">日付</label>
+        <input type="date" id="editNgDiaryDate">
+      </div>
+      <div>
+        <label class="field-label" for="editNgDiaryText">内容</label>
+        <textarea id="editNgDiaryText" class="ng-diary-textarea"></textarea>
+      </div>
+    </div>
+    <div class="modal-buttons">
+      <button type="button" class="btn btn-secondary" onclick="closeNgDiaryEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveEditedNgDiary()">保存する</button>
+    </div>
   </div>
 </div>
 
@@ -1567,6 +1696,8 @@
   let allocYear = new Date().getFullYear();
   let allocMonth = new Date().getMonth() + 1;
 
+  let editingNgDiaryId = null;
+  let selectedNgDateStr = getTodayStr();
   let editingScheduleId = null;
   let editingAllocId = null;
   let draftTemplateRows = [];
@@ -1859,6 +1990,14 @@
     renderNgCalendar();
   }
 
+  function getMilestoneDayForDate(dateObj, startDateObj) {
+    const startMidnight = new Date(startDateObj.getFullYear(), startDateObj.getMonth(), startDateObj.getDate());
+    const curMidnight = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const diffDays = Math.round((curMidnight - startMidnight) / (24 * 3600 * 1000));
+    if (diffDays > 0 && diffDays % 30 === 0) return diffDays;
+    return null;
+  }
+
   function renderNgCalendar() {
     document.getElementById('ngMonthLabel').textContent = `${ngYear}年${ngMonth}月`;
     const grid = document.getElementById('ngCalendarGrid');
@@ -1882,25 +2021,139 @@
       const dateStr = formatDateStr(dateObj);
       const isToday = dateStr === todayStr;
       const isPast = dateStr < todayStr;
+      const isStart = dateStr === startDateOnly;
       const isSlip = slipDateSet.has(dateStr);
       const isClean = !isSlip && ((isPast && dateStr > startDateOnly) || isToday);
       const isWatchDay = dateObj.getDay() === 1 || dateStr === pay20 || dateStr === pay25;
+      const milestone = getMilestoneDayForDate(dateObj, startObj);
       const hasDiary = diaryDateSet.has(dateStr);
 
       let cls = 'ng-cal-cell';
       if (isSlip) cls += ' slip';
+      else if (isStart) cls += ' start-day';
       else if (isClean) cls += ' clean';
       if (isWatchDay) cls += ' watch-day';
+      if (milestone) cls += ' milestone-day';
       if (isToday) cls += ' today';
+      if (dateStr === selectedNgDateStr) cls += ' selected-day';
       if (hasDiary) cls += ' has-diary';
 
-      cells.push(`<button type="button" class="${cls}" onclick="selectNgDate('${dateStr}')">${day}</button>`);
+      const markText = isStart ? 'S' : (milestone ? `${milestone}d` : '');
+      const markHtml = markText ? `<span class="ng-cal-mark">${markText}</span>` : '';
+
+      cells.push(`
+        <button type="button" class="${cls}" onclick="selectNgDate('${dateStr}')">
+          <span>${day}</span>
+          ${markHtml}
+        </button>
+      `);
     }
     grid.innerHTML = cells.join('');
+    renderNgCalendarDetail();
+  }
+
+  function renderNgCalendarDetail() {
+    const detail = document.getElementById('ngCalendarDetail');
+    if (!detail) return;
+    const targetStr = selectedNgDateStr || getTodayStr();
+    const [y, m, d] = targetStr.split('-').map(Number);
+    const dateObj = new Date(y, m - 1, d);
+    const todayStr = getTodayStr();
+    const startObj = new Date(ngData.startTime);
+    const startDateOnly = formatDateStr(startObj);
+    const pay20 = getAdjustedPaydayStr(y, m - 1, 20);
+    const pay25 = getAdjustedPaydayStr(y, m - 1, 25);
+
+    const isStart = targetStr === startDateOnly;
+    const isSlip = (ngData.slipDates || []).includes(targetStr);
+    const isClean = !isSlip && ((targetStr < todayStr && targetStr > startDateOnly) || targetStr === todayStr);
+    const milestone = getMilestoneDayForDate(dateObj, startObj);
+
+    const watchReasons = [];
+    if (dateObj.getDay() === 1) watchReasons.push('月曜');
+    if (targetStr === pay20) watchReasons.push('20日（調整後）');
+    if (targetStr === pay25) watchReasons.push('25日（調整後）');
+
+    const tags = [];
+    if (isStart) tags.push('<span class="ng-detail-tag start">スタート日</span>');
+    if (milestone) tags.push(`<span class="ng-detail-tag milestone">${milestone}日達成</span>`);
+    if (isSlip) tags.push('<span class="ng-detail-tag slip">リセット記録</span>');
+    else if (isClean) tags.push('<span class="ng-detail-tag clean">未接触・達成</span>');
+    if (watchReasons.length > 0) tags.push(`<span class="ng-detail-tag watch">要注意日（${watchReasons.join('・')}）</span>`);
+
+    const daySchedules = (data.schedules || []).filter(s => s.date === targetStr);
+    const dayDiaries = (ngData.diaries || []).filter(item => item.date === targetStr);
+
+    const schedHtml = daySchedules.length
+      ? daySchedules.map(s => `<div>・[${s.type === 'income' ? '収入' : '予定'}] ${escapeHtml(s.title)}（${yen(s.amount)}）</div>`).join('')
+      : '<div style="color:var(--muted);">予定表の登録なし</div>';
+
+    const diaryHtml = dayDiaries.length
+      ? dayDiaries.map(item => `<div style="margin-top:4px;white-space:pre-wrap;">・${escapeHtml(item.text)}</div>`).join('')
+      : '<div style="color:var(--muted);">日記なし</div>';
+
+    detail.innerHTML = `
+      <div class="ng-cal-detail-head">
+        <span>${formatJpDateWithWeekday(dateObj)}</span>
+        <button type="button" class="btn-mini" onclick="openNgDiaryEditForDate('${targetStr}')">日記を編集/作成</button>
+      </div>
+      <div class="ng-detail-tags">${tags.join('') || '<span class="ng-detail-tag">通常日</span>'}</div>
+      <div style="margin-bottom:6px;"><strong>予定表：</strong>${schedHtml}</div>
+      <div><strong>日記：</strong>${diaryHtml}</div>
+    `;
   }
 
   function selectNgDate(dateStr) {
+    selectedNgDateStr = dateStr;
     document.getElementById('ngDiaryDate').value = dateStr;
+    renderNgCalendar();
+  }
+
+  function openNgDiaryEditForDate(dateStr) {
+    const existing = (ngData.diaries || []).find(d => d.date === dateStr);
+    if (existing) {
+      startEditNgDiary(existing.id);
+    } else {
+      editingNgDiaryId = null;
+      document.getElementById('editNgDiaryDate').value = dateStr;
+      document.getElementById('editNgDiaryText').value = '';
+      document.getElementById('ngDiaryEditModal').style.display = 'flex';
+    }
+  }
+
+  function startEditNgDiary(id) {
+    const target = (ngData.diaries || []).find(d => d.id === id);
+    if (!target) return;
+    editingNgDiaryId = id;
+    document.getElementById('editNgDiaryDate').value = target.date;
+    document.getElementById('editNgDiaryText').value = target.text;
+    document.getElementById('ngDiaryEditModal').style.display = 'flex';
+  }
+
+  function closeNgDiaryEditModal() {
+    editingNgDiaryId = null;
+    document.getElementById('ngDiaryEditModal').style.display = 'none';
+  }
+
+  function saveEditedNgDiary() {
+    const date = document.getElementById('editNgDiaryDate').value;
+    const text = document.getElementById('editNgDiaryText').value.trim();
+    if (!date || !text) return;
+
+    if (editingNgDiaryId !== null) {
+      const target = ngData.diaries.find(d => d.id === editingNgDiaryId);
+      if (target) {
+        target.date = date;
+        target.text = text;
+      }
+    } else {
+      ngData.diaries.push({ id: Date.now(), date, text });
+    }
+    saveNgData();
+    closeNgDiaryEditModal();
+    renderNgDiaries();
+    renderNgCalendar();
+    document.getElementById('ngSpeechBox').textContent = '日記を更新したにゃ。事実のログは完璧だにゃ。';
   }
 
   function saveNgDiary() {
@@ -1913,6 +2166,7 @@
     ngData.diaries.push({ id: Date.now(), date, text });
     saveNgData();
     document.getElementById('ngDiaryText').value = '';
+    selectedNgDateStr = date;
     renderNgDiaries();
     renderNgCalendar();
     document.getElementById('ngSpeechBox').textContent = '脳が騒いでも、事実だけ残せば十分だにゃ。';
@@ -1938,7 +2192,10 @@
           <div class="item-meta" style="font-weight:700; color:var(--accent);">${d.date}</div>
           <div style="font-size:0.88rem; white-space:pre-wrap; margin-top:2px;">${escapeHtml(d.text)}</div>
         </div>
-        <button type="button" class="btn btn-danger" onclick="deleteNgDiary(${d.id})">削除</button>
+        <div class="item-actions">
+          <button type="button" class="btn-mini" onclick="startEditNgDiary(${d.id})">編集</button>
+          <button type="button" class="btn btn-danger" onclick="deleteNgDiary(${d.id})">削除</button>
+        </div>
       </div>
     `).join('');
   }
@@ -2550,6 +2807,7 @@
 
   (function init() {
     const todayStr = getTodayStr();
+    selectedNgDateStr = todayStr;
     document.getElementById('ngDiaryDate').value = todayStr;
     document.getElementById('schDate').value = todayStr;
     document.getElementById('snapshotMonth').value = `${new Date().getFullYear()}-${pad(new Date().getMonth() + 1)}`;
