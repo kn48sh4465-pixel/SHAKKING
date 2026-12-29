@@ -117,16 +117,9 @@
       height: 44px;
       min-width: 44px;
       border-radius: 50%;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 0.56rem;
-      font-weight: 900;
-      line-height: 1.05;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      object-fit: cover;
       border: 2px solid #ffffff;
+      background: #fef3c7;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
@@ -255,8 +248,10 @@
       color: #92400e;
       font-size: 0.74rem;
       font-weight: 800;
+      letter-spacing: 0.04em;
       padding: 3px 10px;
       border-radius: 999px;
+      font-family: 'Courier New', Courier, monospace;
     }
 
     .ng-hero-avatar {
@@ -1066,7 +1061,7 @@
   <section id="tab-home" class="section active">
     <div class="ng-top-bar">
       <div class="ng-brand">
-        <div class="ng-brand-badge">NO<br>GAMBLE</div>
+        <img class="ng-brand-badge" src="NOGAMBLE.JPG" alt="NO GAMBLE" onerror="this.onerror=null; this.src='kanri.JPG';">
         <div>
           <div class="ng-brand-title">NO GAMBLE, MY LIFE.</div>
           <div class="ng-brand-sub">GRIGRI RECORD</div>
@@ -1076,8 +1071,8 @@
     </div>
 
     <div class="ng-bubble-row">
-      <img class="ng-bubble-avatar" src="nyanko.JPG" alt="グリグリ" onclick="ngTapMascot()" onerror="this.onerror=null; this.src='kanri.JPG';">
-      <div class="ng-bubble-text" id="ngSpeechBox">あなたの歩みを、ずっと側で見守るにゃ！</div>
+      <img class="ng-bubble-avatar" src="minifacecinema.JPG" alt="グリグリ" onclick="ngTapMascot()" onerror="this.onerror=null; this.src='kanri.JPG';">
+      <div class="ng-bubble-text" id="ngSpeechBox">脳が騒いでも、事実だけ残せば十分だにゃ。</div>
     </div>
 
     <div class="ng-hero-yellow">
@@ -1089,9 +1084,9 @@
         <div>
           <div class="ng-day-big" id="ngStreakDays">DAY 0</div>
           <div class="ng-start-info" id="ngStartDateLabel">開始日：2026年12月29日 (火)</div>
-          <div class="ng-status-chip" id="ngStatusChip">順調に見守り中</div>
+          <div class="ng-status-chip" id="ngStatusChip">MODE: CALM</div>
         </div>
-        <img class="ng-hero-avatar" src="NOGAMBLE.JPG" alt="グリグリ" onclick="ngTapMascot()" onerror="this.onerror=null; this.src='kanri.JPG';">
+        <img id="ngDayAvatar" class="ng-hero-avatar" src="nyanko.JPG" alt="グリグリ" onclick="ngTapMascot()" onerror="this.onerror=null; this.src='kanri.JPG';">
       </div>
       <div class="ng-timer-strip">
         <div class="ng-timer-cell"><div class="n" id="ngDays">0</div><div class="l">日</div></div>
@@ -1493,11 +1488,28 @@
   };
 
   const banPraiseQuotes = [
-    'あなたの歩みを、ずっと側で見守るにゃ！',
-    '今日もすべてのギャンブルをスルーできたにゃ！その調子だにゃ！',
-    '買わない選択ができただけで100点満点だにゃ♪本当にえらいにゃ！',
-    'ギャンブルをやめた時間は、絶対にあなたを裏切らないにゃ！'
+    '脳が騒いでも、事実だけ残せば十分だにゃ。',
+    '変動比率報酬の仕組みに乗らなければ、損は確定しないにゃ。',
+    '期待値や衝動を排除して、今日のログだけ積むにゃ。',
+    '感情は捨てていい。観測結果だけ残すにゃ。',
+    '回路が発火しているだけだにゃ。行動に移さなければ無害だにゃ。',
+    '確率の幻想を閉じれば、手元の残高は減らないにゃ。',
+    '刺激の予約をキャンセルした瞬間、主導権はこっちに戻るにゃ。',
+    '勝率の物語を疑えにゃ。いま必要なのは静かな記録だけにゃ。',
+    '一時的な欠乏感に、将来の自由を差し出さないにゃ。',
+    '比較対象は他人でも昨日でもないにゃ。今日の未接触だけだにゃ。'
   ];
+
+  const JP_HOLIDAYS = new Set([
+    '2026-01-01', '2026-01-12', '2026-02-11', '2026-02-23', '2026-03-20',
+    '2026-04-29', '2026-05-03', '2026-05-04', '2026-05-05', '2026-05-06',
+    '2026-07-20', '2026-08-11', '2026-09-21', '2026-09-22', '2026-09-23',
+    '2026-10-12', '2026-11-03', '2026-11-23',
+    '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21',
+    '2027-03-22', '2027-04-29', '2027-05-03', '2027-05-04', '2027-05-05',
+    '2027-07-19', '2027-08-11', '2027-09-20', '2027-09-23', '2027-10-11',
+    '2027-11-03', '2027-11-23'
+  ]);
 
   const DEBT_COLORS = [
     '#38bdf8', '#f43f5e', '#10b981', '#f59e0b', '#a855f7',
@@ -1520,6 +1532,7 @@
     return {
       startTime: new Date().toISOString(),
       bestRecordMs: 0,
+      lastResetTime: null,
       rules: [...DEFAULT_RULES],
       diaries: [],
       slipDates: []
@@ -1599,6 +1612,50 @@
   function getTodayStr() {
     const t = new Date();
     return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  }
+
+  function formatDateStr(dateObj) {
+    return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+  }
+
+  function isNonWorkingDay(dateObj) {
+    const day = dateObj.getDay();
+    if (day === 0 || day === 6) return true;
+    return JP_HOLIDAYS.has(formatDateStr(dateObj));
+  }
+
+  function getAdjustedPaydayStr(year, monthIndex, targetDay) {
+    const d = new Date(year, monthIndex, targetDay);
+    while (isNonWorkingDay(d)) {
+      d.setDate(d.getDate() - 1);
+    }
+    return formatDateStr(d);
+  }
+
+  function isNgWarnDate(now) {
+    if (now.getDay() === 1) return true;
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    const todayStr = formatDateStr(now);
+    const pay20 = getAdjustedPaydayStr(y, m, 20);
+    const pay25 = getAdjustedPaydayStr(y, m, 25);
+    return todayStr === pay20 || todayStr === pay25;
+  }
+
+  function getNgModeState(days, now) {
+    if (ngData.lastResetTime) {
+      const elapsedMs = now.getTime() - new Date(ngData.lastResetTime).getTime();
+      if (elapsedMs >= 0 && elapsedMs < 24 * 3600 * 1000) {
+        return { mode: 'RESET', label: 'MODE: RESET', img: 'llose.JPG' };
+      }
+    }
+    if (isNgWarnDate(now)) {
+      return { mode: 'WARN', label: 'MODE: WARN', img: 'warn.JPG' };
+    }
+    if (days > 0 && days % 30 === 0) {
+      return { mode: 'CLEAR', label: 'MODE: CLEAR', img: 'clear.JPG' };
+    }
+    return { mode: 'CALM', label: 'MODE: CALM', img: 'nyanko.JPG' };
   }
 
   function formatJpDateWithWeekday(dateObj) {
@@ -1690,6 +1747,13 @@
     document.getElementById('ngDayCounterPill').textContent = `${days}日目`;
     document.getElementById('ngTodayLabel').textContent = formatJpDateWithWeekday(now);
 
+    const modeState = getNgModeState(days, now);
+    document.getElementById('ngStatusChip').textContent = modeState.label;
+    const dayAvatar = document.getElementById('ngDayAvatar');
+    if (dayAvatar && dayAvatar.getAttribute('src') !== modeState.img) {
+      dayAvatar.src = modeState.img;
+    }
+
     document.getElementById('ngDays').textContent = String(days);
     document.getElementById('ngHours').textContent = pad(hours);
     document.getElementById('ngMinutes').textContent = pad(minutes);
@@ -1706,11 +1770,13 @@
     if (!ok) return;
     const todayStr = getTodayStr();
     if (!ngData.slipDates.includes(todayStr)) ngData.slipDates.push(todayStr);
-    ngData.startTime = new Date().toISOString();
+    const nowIso = new Date().toISOString();
+    ngData.startTime = nowIso;
+    ngData.lastResetTime = nowIso;
     saveNgData();
     updateNgTimer();
     renderNgCalendar();
-    document.getElementById('ngSpeechBox').textContent = '失敗は次に活かせば大丈夫。今日からまた再スタートだにゃ！';
+    document.getElementById('ngSpeechBox').textContent = '感情は捨てていい。観測結果だけ残すにゃ。';
   }
 
   function openNgSettingsModal() {
@@ -1732,7 +1798,7 @@
     updateNgTimer();
     renderNgCalendar();
     closeNgSettingsModal();
-    document.getElementById('ngSpeechBox').textContent = '開始日時を更新したにゃ！この調子で記録を伸ばすにゃ！';
+    document.getElementById('ngSpeechBox').textContent = '期待値や衝動を排除して、今日のログだけ積むにゃ。';
   }
 
   function renderNgRules() {
@@ -1819,7 +1885,7 @@
     saveNgData();
     document.getElementById('ngDiaryText').value = '';
     renderNgDiaries();
-    document.getElementById('ngSpeechBox').textContent = '日記を保存したにゃ！振り返れるのが強みにゃ！';
+    document.getElementById('ngSpeechBox').textContent = '脳が騒いでも、事実だけ残せば十分だにゃ。';
   }
 
   function deleteNgDiary(id) {
