@@ -1223,25 +1223,6 @@
     </div>
 
     <div class="card">
-      <div class="card-title">今日の日記を書く</div>
-      <div class="ng-diary-meta">
-        <span class="ng-meta-pill" id="ngTodayLabel">2026年12月29日 (火)</span>
-        <span class="ng-meta-pill" id="ngDayCounterPill">0日目</span>
-      </div>
-      <div class="form-grid" style="grid-template-columns:1fr;">
-        <div>
-          <label class="field-label" for="ngDiaryDate">日付</label>
-          <input type="date" id="ngDiaryDate">
-        </div>
-        <div>
-          <textarea id="ngDiaryText" class="ng-diary-textarea" placeholder="今日どう過ごしたか、気づいたこと、静かに振り返り"></textarea>
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="saveNgDiary()">日記を保存する</button>
-      <div class="list" id="ngDiaryList" style="margin-top:12px;"></div>
-    </div>
-
-    <div class="card">
       <div class="month-nav">
         <button type="button" onclick="changeNgMonth(-1)">＜ 前月</button>
         <div class="month-label" id="ngMonthLabel">2026年12月</div>
@@ -1259,6 +1240,25 @@
       </div>
       <div class="ng-cal-grid" id="ngCalendarGrid"></div>
       <div class="ng-cal-detail" id="ngCalendarDetail"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">今日の日記を書く</div>
+      <div class="ng-diary-meta">
+        <span class="ng-meta-pill" id="ngTodayLabel">2026年12月29日 (火)</span>
+        <span class="ng-meta-pill" id="ngDayCounterPill">0日目</span>
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div>
+          <label class="field-label" for="ngDiaryDate">日付</label>
+          <input type="date" id="ngDiaryDate">
+        </div>
+        <div>
+          <textarea id="ngDiaryText" class="ng-diary-textarea" placeholder="今日どう過ごしたか、気づいたこと、静かに振り返り"></textarea>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveNgDiary()">日記を保存する</button>
+      <div class="list" id="ngDiaryList" style="margin-top:12px;"></div>
     </div>
   </section>
 
@@ -2105,7 +2105,7 @@
 
   function selectNgDate(dateStr) {
     selectedNgDateStr = dateStr;
-    document.getElementById('ngDiaryDate').value = dateStr;
+    selectedDateStr = dateStr;
     renderNgCalendar();
   }
 
