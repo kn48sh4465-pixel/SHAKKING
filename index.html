@@ -1158,7 +1158,7 @@
   <div class="mascot-card" id="gciaMascotCard" style="display:none;">
     <div class="mascot-badge" id="mascotMode">案内</div>
     <div class="mascot-img-wrap" onclick="triggerMascotTap()">
-      <img id="mascotImg" src="hisyo.JPG" alt="ナビゲーター">
+      <img id="mascotImg" src="kanri.JPG" alt="ナビゲーター">
     </div>
     <div class="mascot-speech" id="mascotSpeech">
       今日もコツコツ管理するにゃ。気になることがあったら確認するにゃ！
@@ -1588,7 +1588,7 @@
   const MASCOT = {
     normal: {
       img: 'kanri.JPG',
-      label: '通常',
+      label: '管理',
       text: '今日もコツコツ管理するにゃ。気になることがあったら確認するにゃ！'
     },
     guide: {
@@ -1605,6 +1605,16 @@
       img: 'clear.JPG',
       label: '達成',
       text: '守れたにゃ！今月も全部クリアだにゃ！'
+    },
+    alloc: {
+      img: 'hisyo.JPG',
+      label: '仕分け',
+      text: '給料日の資金割り振りだにゃ！テンプレ読込や項目追加で累計を確認するにゃ！'
+    },
+    debt: {
+      img: 'ber.JPG',
+      label: '司令部長',
+      text: '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！'
     },
     commander: {
       img: 'ber.JPG',
@@ -1843,10 +1853,10 @@
         checkScheduleMascot();
       } else if (tab === 'alloc') {
         renderAllocations();
-        setMascot('commander', '給料日の資金割り振りだにゃ！テンプレ読込や項目追加で累計を確認するにゃ！');
+        setMascot('alloc', '給料日の資金割り振りだにゃ！テンプレ読込や項目追加で累計を確認するにゃ！');
       } else if (tab === 'debts') {
         renderDebtInputs();
-        setMascot('commander', '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！');
+        setMascot('debt', '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！');
       } else if (tab === 'graph') {
         renderChart();
         renderHistory();
@@ -2549,7 +2559,7 @@
     document.getElementById('allocName').value = '';
     document.getElementById('allocAmount').value = '';
     renderAllocations();
-    setMascot('normal', `「${name}」を割り振りに追加したにゃ！`);
+    setMascot('alloc', `「${name}」を割り振りに追加したにゃ！`);
   }
 
   function toggleAllocation(id) {
