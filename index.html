@@ -1974,8 +1974,9 @@
       saveNgData();
     }
 
-    const totalSeconds = Math.floor(diffMs / 1000);
-    const days = Math.floor(totalSeconds / (3600 * 24));
+    const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.max(0, Math.round((nowMidnight - startMidnight) / (24 * 3600 * 1000)));
 
     document.getElementById('ngStreakDays').textContent = `DAY ${days}`;
     document.getElementById('ngStartDateLabel').textContent = `開始日：${formatJpDateWithWeekday(start)}`;
