@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="./minikanri.JPG">
-  <link rel="apple-touch-icon-precomposed" href="./minikanri.JPG">
-  <title>G CIA</title>
+  <meta name="apple-mobile-web-app-title" content="NO GAMBLE, MY LIFE.">
+  <link rel="apple-touch-icon" sizes="180x180" href="./NOGAMBLE.JPG">
+  <link rel="apple-touch-icon-precomposed" href="./NOGAMBLE.JPG">
+  <title>NO GAMBLE, MY LIFE. × G CIA</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -47,8 +48,8 @@
     header h1 {
       margin: 0;
       font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-weight: 800;
+      letter-spacing: 0.03em;
     }
 
     .container {
@@ -57,71 +58,12 @@
       padding: 0 12px;
     }
 
-    /* キャラクター表示エリア（大きめ） */
-    .mascot-card {
-      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+    /* タブ切替 */
+    .section {
+      display: none;
     }
-
-    .mascot-img-wrap {
-      width: 100%;
-      max-width: 280px;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #cbd5e1;
-      background: #e2e8f0;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: transform 0.2s ease;
-    }
-
-    .mascot-img-wrap:active {
-      transform: scale(0.97);
-    }
-
-    .mascot-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .section.active {
       display: block;
-    }
-
-    .mascot-speech {
-      width: 100%;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      color: #1e293b;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mascot-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      font-weight: 600;
     }
 
     /* カード共通 */
@@ -142,12 +84,281 @@
       justify-content: space-between;
     }
 
-    /* タブ切替 */
-    .section {
-      display: none;
+    /* ========================================
+       ホーム：NO GAMBLE, MY LIFE. 用スタイル
+       ======================================== */
+    .ng-hero-card {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      margin-bottom: 14px;
+      text-align: center;
     }
-    .section.active {
+
+    .ng-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ng-icon-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #10b981;
+      background: #334155;
+      cursor: pointer;
+    }
+
+    .ng-hero-title {
+      text-align: left;
+    }
+
+    .ng-hero-title .sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .ng-hero-title .main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ng-streak-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ng-streak-label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .ng-streak-num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #34d399;
+      line-height: 1.1;
+      margin: 4px 0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .ng-streak-sub {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .ng-timer-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .ng-time-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 6px 4px;
+    }
+
+    .ng-time-pill .num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: 'Courier New', Courier, monospace;
+      color: #ffffff;
+    }
+
+    .ng-time-pill .lbl {
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    .ng-speech-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ng-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ng-rules-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ng-rule-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ng-rule-num {
+      color: var(--accent);
+      margin-right: 6px;
+      font-size: 0.8rem;
+    }
+
+    .ng-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .ng-cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      padding: 2px;
+    }
+
+    .ng-cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .ng-cal-cell.clean {
+      background: rgba(5, 150, 105, 0.16);
+      border-color: var(--accent);
+      color: #065f46;
+    }
+
+    .ng-cal-cell.slip {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: var(--danger);
+      color: #9f1239;
+    }
+
+    .ng-cal-cell.today {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+
+    .ng-cal-legend {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .ng-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .ng-diary-textarea {
+      width: 100%;
+      min-height: 90px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    /* ========================================
+       G CIA 共通マスコット（ホーム以外のタブ用）
+       ======================================== */
+    .mascot-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mascot-img-wrap {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .mascot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
+    }
+
+    .mascot-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mascot-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .mascot-speech {
+      font-size: 0.85rem;
+      color: #1e293b;
+      line-height: 1.4;
     }
 
     /* 月切替 */
@@ -209,7 +420,7 @@
     .val.expense { color: var(--danger); }
     .val.balance { color: var(--accent); }
 
-    /* カレンダー表示 */
+    /* カレンダー表示（予定表） */
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -368,6 +579,11 @@
     .btn-secondary {
       background: #e2e8f0;
       color: var(--text);
+    }
+
+    .btn-sos {
+      background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+      color: #ffffff;
     }
 
     .btn-danger {
@@ -557,117 +773,6 @@
       padding: 8px;
     }
 
-    /* ギャンブル資金 */
-    .saved-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .saved-box {
-      background: var(--accent-soft);
-      border: 1px solid rgba(5, 150, 105, 0.35);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .saved-box .label {
-      font-size: 0.75rem;
-      color: #047857;
-    }
-
-    .saved-box .val {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    /* 全ギャンブル禁止カウント（資金守りタブ統合用） */
-    .ban-header-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .ban-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      flex-shrink: 0;
-    }
-
-    .ban-rank-badge {
-      display: inline-block;
-      background: linear-gradient(45deg, #d97706, #f59e0b);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-top: 2px;
-    }
-
-    .ban-timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .ban-time-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 4px;
-      text-align: center;
-    }
-
-    .ban-time-num {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text);
-      font-family: 'Courier New', Courier, monospace;
-      line-height: 1.2;
-    }
-
-    .ban-time-label {
-      font-size: 0.7rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .ban-best-row {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .ban-best-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: #047857;
-      background: var(--accent-soft);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .btn-sos {
-      background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .ban-sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
     /* 給料日割り振りタブ */
     .alloc-total-box {
       background: var(--bg);
@@ -786,14 +891,13 @@
       margin-top: 14px;
     }
 
-    /* バックアップ行 */
     .backup-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    /* 下部ナビゲーション */
+    /* 下部ナビゲーション（左から：ホーム、予定表、割り振り、借金10社、グラフ） */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -841,23 +945,117 @@
 <body>
 
 <header>
-  <h1>G CIA</h1>
+  <h1 id="appHeaderTitle">NO GAMBLE, MY LIFE.</h1>
 </header>
 
 <div class="container">
-  <!-- 大きめキャラクター表示 -->
-  <div class="mascot-card">
-    <div class="mascot-badge" id="mascotMode">通常モード</div>
-    <div class="mascot-img-wrap" id="mascotTapArea" onclick="triggerMascotTap()">
+  <!-- ホーム以外のタブで表示するコンパクトマスコット -->
+  <div class="mascot-card" id="gciaMascotCard" style="display:none;">
+    <div class="mascot-img-wrap" onclick="triggerMascotTap()">
       <img id="mascotImg" src="kanri.JPG" alt="ナビゲーター">
     </div>
-    <div class="mascot-speech" id="mascotSpeech">
-      今日もコツコツ管理するにゃ。気になることがあったら確認するにゃ！
+    <div class="mascot-info">
+      <div class="mascot-badge" id="mascotMode">通常</div>
+      <div class="mascot-speech" id="mascotSpeech">
+        今日もコツコツ管理するにゃ。気になることがあったら確認するにゃ！
+      </div>
     </div>
   </div>
 
-  <!-- タブ1：収支スケジュール -->
-  <section id="tab-schedule" class="section active">
+  <!-- タブ1：ホーム（NO GAMBLE, MY LIFE.） -->
+  <section id="tab-home" class="section active">
+    <div class="ng-hero-card">
+      <div class="ng-hero-top">
+        <img id="ngMascotImg" class="ng-icon-img" src="NOGAMBLE.JPG" alt="NO GAMBLE" onclick="ngTapMascot()" onerror="this.onerror=null; this.src='kanri.JPG';">
+        <div class="ng-hero-title">
+          <div class="sub">ANTI-GAMBLING DIARY</div>
+          <div class="main">NO GAMBLE, MY LIFE.</div>
+        </div>
+      </div>
+
+      <div class="ng-streak-box">
+        <div class="ng-streak-label">継続日数</div>
+        <div class="ng-streak-num" id="ngStreakDays">DAY 0</div>
+        <div class="ng-streak-sub" id="ngBestRecord">最高記録: 0日 0時間</div>
+      </div>
+
+      <div class="ng-timer-row">
+        <div class="ng-time-pill">
+          <div class="num" id="ngDays">0</div>
+          <div class="lbl">日</div>
+        </div>
+        <div class="ng-time-pill">
+          <div class="num" id="ngHours">00</div>
+          <div class="lbl">時間</div>
+        </div>
+        <div class="ng-time-pill">
+          <div class="num" id="ngMinutes">00</div>
+          <div class="lbl">分</div>
+        </div>
+        <div class="ng-time-pill">
+          <div class="num" id="ngSeconds">00</div>
+          <div class="lbl">秒</div>
+        </div>
+      </div>
+
+      <div class="ng-speech-box" id="ngSpeechBox">
+        今日もギャンブルなしの新しい一日だにゃ！
+      </div>
+
+      <button type="button" class="btn btn-sos" style="margin-bottom:8px;" onclick="ngTriggerSOS()">🚨 今すぐ我慢したい！SOS</button>
+      <div class="ng-btn-grid">
+        <button type="button" class="btn btn-secondary" onclick="openNgDateModal()">📅 開始日時の調整</button>
+        <button type="button" class="btn btn-secondary" onclick="ngResetStreak()">🔄 リセット</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">THE 5 RULES</div>
+      <ul class="ng-rules-list">
+        <li class="ng-rule-item"><span class="ng-rule-num">01</span>最初の1回がすべてを壊す。絶対に触れない。</li>
+        <li class="ng-rule-item"><span class="ng-rule-num">02</span>取り返そうとすればするほど、傷は深くなる。</li>
+        <li class="ng-rule-item"><span class="ng-rule-num">03</span>オッズ・出走表・機種情報を見ない。</li>
+        <li class="ng-rule-item"><span class="ng-rule-num">04</span>変動比率に惑わされているラットと同じだ</li>
+        <li class="ng-rule-item"><span class="ng-rule-num">05</span>今日の我慢が、明日の自由と信用をつくる。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="month-nav">
+        <button type="button" onclick="changeNgMonth(-1)">＜ 前月</button>
+        <div class="month-label" id="ngMonthLabel">2026年12月</div>
+        <button type="button" onclick="changeNgMonth(1)">翌月 ＞</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+      </div>
+      <div class="ng-cal-grid" id="ngCalendarGrid"></div>
+      <div class="ng-cal-legend">
+        <span><span class="ng-dot" style="background:rgba(5,150,105,0.28); border:1px solid #059669;"></span>過去の達成日</span>
+        <span><span class="ng-dot" style="background:rgba(225,29,72,0.28); border:1px solid #e11d48;"></span>スリップ日</span>
+        <span><span class="ng-dot" style="background:#f8fafc; border:2px solid #0284c7;"></span>今日</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">禁ギャンブル日記</div>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div>
+          <label class="field-label" for="ngDiaryDate">日付</label>
+          <input type="date" id="ngDiaryDate">
+        </div>
+        <div>
+          <label class="field-label" for="ngDiaryText">今日の気持ち・気づき・我慢できたこと</label>
+          <textarea id="ngDiaryText" class="ng-diary-textarea" placeholder="例：帰り道に誘惑があったけど、まっすぐ帰って水飲んだ。"></textarea>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveNgDiary()">日記を保存する</button>
+      <div class="list" id="ngDiaryList" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <!-- タブ2：予定表（G CIA 収支スケジュール） -->
+  <section id="tab-schedule" class="section">
     <div class="card">
       <div class="month-nav">
         <button type="button" onclick="changeMonth(-1)">＜ 前月</button>
@@ -937,127 +1135,7 @@
     </div>
   </section>
 
-  <!-- タブ2：借金10社 -->
-  <section id="tab-debts" class="section">
-    <div class="card">
-      <div class="card-title">借金一覧（最大10社・手入力）</div>
-      <div class="debt-total-box">
-        <div class="label">現在の借金合計残高</div>
-        <div class="amount" id="totalDebtDisplay">¥0</div>
-      </div>
-
-      <div id="debtInputsWrap"></div>
-
-      <div class="form-grid" style="margin-top:10px;">
-        <div class="full">
-          <label class="field-label">グラフに記録する年月</label>
-          <input type="month" id="snapshotMonth">
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="saveDebtSnapshot()">残高を保存してグラフに記録</button>
-    </div>
-  </section>
-
-  <!-- タブ3：折れ線グラフ -->
-  <section id="tab-graph" class="section">
-    <div class="card">
-      <div class="card-title">各社別 返済ぐあいグラフ（折れ線）</div>
-      <div class="chart-wrap">
-        <canvas id="debtChart"></canvas>
-      </div>
-      <div style="margin-top:12px;">
-        <div class="card-title" style="font-size:0.9rem;">記録履歴</div>
-        <div class="list" id="historyList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- タブ4：ギャンブル資金＆バックアップ -->
-  <section id="tab-saved" class="section">
-    <div class="card">
-      <div class="card-title">全ギャンブル禁止カウント</div>
-      <div class="ban-header-row">
-        <img class="ban-thumb" src="ber.JPG" alt="グリグリ" onerror="this.onerror=null; this.src='kanri.JPG';">
-        <div>
-          <div style="font-size:0.85rem; font-weight:700;">すべてのギャンブルを卒業する！</div>
-          <div class="ban-rank-badge" id="banRankBadge">見習い禁ギャンブラーだにゃ！</div>
-        </div>
-      </div>
-      <div class="ban-timer-grid">
-        <div class="ban-time-box">
-          <div class="ban-time-num" id="banDays">0</div>
-          <div class="ban-time-label">日</div>
-        </div>
-        <div class="ban-time-box">
-          <div class="ban-time-num" id="banHours">00</div>
-          <div class="ban-time-label">時間</div>
-        </div>
-        <div class="ban-time-box">
-          <div class="ban-time-num" id="banMinutes">00</div>
-          <div class="ban-time-label">分</div>
-        </div>
-        <div class="ban-time-box">
-          <div class="ban-time-num" id="banSeconds">00</div>
-          <div class="ban-time-label">秒</div>
-        </div>
-      </div>
-      <div class="ban-best-row">
-        <span class="ban-best-badge" id="banBestRecord">最高記録: 0日 0時間</span>
-      </div>
-      <button type="button" class="btn btn-sos" onclick="triggerBanSOS()">🚨 今すぐ我慢したい！SOSにゃ</button>
-      <div class="ban-sub-grid">
-        <button type="button" class="btn btn-secondary" onclick="openBanDateModal()">📅 開始日時の調整</button>
-        <button type="button" class="btn btn-secondary" onclick="triggerBanReset()">🔄 やっちゃった（リセット）</button>
-      </div>
-    </div>
-
-    <div class="card" id="savedFormCard">
-      <div class="card-title" id="savedFormTitle">使わなかったギャンブル資金</div>
-      <div class="saved-grid">
-        <div class="saved-box">
-          <div class="label">今月守れた金額</div>
-          <div class="val" id="savedMonthTotal">¥0</div>
-        </div>
-        <div class="saved-box">
-          <div class="label">累計で守れた金額</div>
-          <div class="val" id="savedAllTotal">¥0</div>
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <div class="full">
-          <label class="field-label">日付</label>
-          <input type="date" id="savedDate">
-        </div>
-        <div class="full">
-          <label class="field-label">使わなかった額（円）</label>
-          <input type="number" id="savedAmount" placeholder="例: 3000" min="0">
-        </div>
-        <div class="full">
-          <label class="field-label">メモ</label>
-          <input type="text" id="savedNote" placeholder="例: 我慢できた、代わりに貯金など">
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" id="savedSubmitBtn" onclick="addSaved()">守れた資金を記録</button>
-      <button type="button" class="btn btn-secondary" id="savedCancelEditBtn" style="display:none; margin-top:6px;" onclick="cancelEditSaved()">編集をキャンセル</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title">記録一覧</div>
-      <div class="list" id="savedList"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">データバックアップ</div>
-      <div class="backup-row">
-        <button type="button" class="btn btn-secondary" onclick="exportData()">JSONで保存</button>
-        <button type="button" class="btn btn-secondary" onclick="document.getElementById('importFile').click()">JSONから復元</button>
-      </div>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
-    </div>
-  </section>
-
-  <!-- タブ5：給料日割り振り -->
+  <!-- タブ3：割り振り（給料日割り振り） -->
   <section id="tab-alloc" class="section">
     <div class="card">
       <div class="month-nav">
@@ -1100,19 +1178,63 @@
       <div class="list" id="allocList"></div>
     </div>
   </section>
+
+  <!-- タブ4：借金10社 -->
+  <section id="tab-debts" class="section">
+    <div class="card">
+      <div class="card-title">借金一覧（最大10社・手入力）</div>
+      <div class="debt-total-box">
+        <div class="label">現在の借金合計残高</div>
+        <div class="amount" id="totalDebtDisplay">¥0</div>
+      </div>
+
+      <div id="debtInputsWrap"></div>
+
+      <div class="form-grid" style="margin-top:10px;">
+        <div class="full">
+          <label class="field-label">グラフに記録する年月</label>
+          <input type="month" id="snapshotMonth">
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveDebtSnapshot()">残高を保存してグラフに記録</button>
+    </div>
+  </section>
+
+  <!-- タブ5：グラフ＆データバックアップ -->
+  <section id="tab-graph" class="section">
+    <div class="card">
+      <div class="card-title">各社別 返済ぐあいグラフ（折れ線）</div>
+      <div class="chart-wrap">
+        <canvas id="debtChart"></canvas>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="card-title" style="font-size:0.9rem;">記録履歴</div>
+        <div class="list" id="historyList"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">データバックアップ（全体）</div>
+      <div class="backup-row">
+        <button type="button" class="btn btn-secondary" onclick="exportAllData()">JSONで保存</button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('importFile').click()">JSONから復元</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAllData(event)">
+    </div>
+  </section>
 </div>
 
-<!-- 開始日時設定モーダル -->
-<div class="modal" id="banDateModal">
+<!-- 開始日時設定モーダル（NO GAMBLE） -->
+<div class="modal" id="ngDateModal">
   <div class="modal-content">
     <div class="modal-title">禁ギャンブル開始日時の変更</div>
-    <div class="form-group">
-      <label class="field-label" for="banStartDateInput">開始日時</label>
-      <input type="datetime-local" id="banStartDateInput">
+    <div>
+      <label class="field-label" for="ngStartDateInput">開始日時</label>
+      <input type="datetime-local" id="ngStartDateInput">
     </div>
     <div class="modal-buttons">
-      <button type="button" class="btn btn-secondary" onclick="closeBanDateModal()">キャンセル</button>
-      <button type="button" class="btn btn-primary" onclick="saveBanStartDate()">保存する</button>
+      <button type="button" class="btn btn-secondary" onclick="closeNgDateModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveNgStartDate()">保存する</button>
     </div>
   </div>
 </div>
@@ -1160,31 +1282,6 @@
   </div>
 </div>
 
-<!-- 守れた資金編集モーダル -->
-<div class="modal" id="savedEditModal">
-  <div class="modal-content">
-    <div class="modal-title">守れた資金を編集</div>
-    <div class="form-grid">
-      <div class="full">
-        <label class="field-label" for="editSavedDate">日付</label>
-        <input type="date" id="editSavedDate">
-      </div>
-      <div class="full">
-        <label class="field-label" for="editSavedAmount">使わなかった額（円）</label>
-        <input type="number" id="editSavedAmount" min="0">
-      </div>
-      <div class="full">
-        <label class="field-label" for="editSavedNote">メモ</label>
-        <input type="text" id="editSavedNote">
-      </div>
-    </div>
-    <div class="modal-buttons">
-      <button type="button" class="btn btn-secondary" onclick="closeSavedEditModal()">キャンセル</button>
-      <button type="button" class="btn btn-primary" onclick="saveEditedSaved()">保存する</button>
-    </div>
-  </div>
-</div>
-
 <!-- 給料日テンプレ編集モーダル -->
 <div class="modal" id="salaryTemplateModal">
   <div class="modal-content">
@@ -1219,36 +1316,35 @@
   </div>
 </div>
 
-<!-- 下部ナビ -->
+<!-- 下部ナビ（左から：ホーム、予定表、割り振り、借金10社、グラフ） -->
 <nav class="bottom-nav">
-  <button type="button" class="active" data-tab="schedule" onclick="switchTab('schedule')">
+  <button type="button" class="active" data-tab="home" onclick="switchTab('home')">
+    <span class="icon">🏠</span>
+    <span>ホーム</span>
+  </button>
+  <button type="button" data-tab="schedule" onclick="switchTab('schedule')">
     <span class="icon">📅</span>
     <span>予定表</span>
   </button>
-  <button type="button" class="data-tab" data-tab="debts" onclick="switchTab('debts')">
+  <button type="button" data-tab="alloc" onclick="switchTab('alloc')">
+    <span class="icon">💰</span>
+    <span>割り振り</span>
+  </button>
+  <button type="button" data-tab="debts" onclick="switchTab('debts')">
     <span class="icon">📝</span>
     <span>借金10社</span>
   </button>
-  <button type="button" class="data-tab" data-tab="graph" onclick="switchTab('graph')">
+  <button type="button" data-tab="graph" onclick="switchTab('graph')">
     <span class="icon">📈</span>
     <span>グラフ</span>
-  </button>
-  <button type="button" class="data-tab" data-tab="saved" onclick="switchTab('saved')">
-    <span class="icon">🛡️</span>
-    <span>資金守り</span>
-  </button>
-  <button type="button" class="data-tab" data-tab="alloc" onclick="switchTab('alloc')">
-    <span class="icon">💰</span>
-    <span>割り振り</span>
   </button>
 </nav>
 
 <script>
   const STORAGE_KEY = 'money_debt_tracker_v1';
-  const BAN_START_KEY = 'gamble_ban_start_time';
-  const BAN_BEST_KEY = 'gamble_ban_best_record';
+  const NG_STORAGE_KEY = 'no_gamble_my_life_v1';
 
-  // イラスト設定（ピンチなし・6パターン）
+  // イラスト設定
   const MASCOT = {
     normal: {
       img: 'kanri.JPG',
@@ -1282,40 +1378,22 @@
     }
   };
 
-  // 全ギャンブル禁止カウント用セリフ（語尾「にゃ」）
   const banPraiseQuotes = [
     "ギャンブル全部我慢して本当にえらいにゃ！今日も誘惑に勝ててすごいぞにゃ！",
     "競馬も競輪も競艇もパチンコも近寄らなかったにゃね！誇っていいにゃ！",
     "今日もすべてのギャンブルをスルーできたにゃ！その調子だにゃ！",
     "買わない選択ができただけで100点満点だにゃ♪本当にえらいにゃ！",
-    "ちょっとでも『行こうかな』って迷ったのに、思いとどまってえらいにゃ！ハグしてあげたいにゃ♪",
     "ギャンブルをやめた時間は、絶対にあなたを裏切らないにゃ！",
-    "今日も一歩前進だにゃ！グリグリがずっと見守ってるにゃ！",
-    "ギャンブルに行かないだけで、毎日がこんなに穏やかになるにゃね♪えらいにゃ！",
-    "誘惑に勝つたびに、あなたの心が強くなってるにゃ！",
-    "グリグリ、あなたの頑張りちゃんと見てるにゃ！今日も最高だにゃ！"
+    "今日も一歩前進だにゃ！グリグリがずっと見守ってるにゃ！"
   ];
 
   const banSosQuotes = [
     "ちょっと待つにゃ！深呼吸するにゃ！今行ったら今までの努力がもったいないにゃ！",
-    "ギャンブルは、行ったら後悔するって心の中では分かってるはずだにゃ！グリグリと一緒にここで落ち着くにゃ！",
-    "行きたくなったら、まず冷たい水を飲むにゃ！グリグリが応援してるから、今日は踏みとどまるにゃ！",
-    "オッズや出走表・機種情報を見るのをやめて、グリグリとお話しするにゃ！行かないでいてくれたら超嬉しいにゃ！",
-    "我慢できた未来のあなたは、絶対に『行かなくてよかった』って笑顔になってるにゃ！頑張るにゃ！"
+    "行きたくなったら、まず冷たい水を飲むにゃ！今日はここで踏みとどまるにゃ！",
+    "オッズや出走表・機種情報を見るのをやめて、スマホを閉じるにゃ！",
+    "我慢できた未来のあなたは、絶対に『行かなくてよかった』って笑顔になってるにゃ！"
   ];
 
-  const banMilestoneQuotes = {
-    0: "今日からスタートにゃ！すべてのギャンブルから離れて新しい一歩、応援してるにゃ！",
-    1: "丸1日達成だにゃ！最初の24時間を乗り越えたの、本当にえらいにゃ！",
-    3: "3日達成だにゃ！三日坊主の壁をぶち破ってえらいにゃ！自信持つにゃ！",
-    7: "1週間達成だにゃ！ギャンブルなしの1週間、すごすぎるにゃ！超えらいにゃ！",
-    14: "2週間達成だにゃ！習慣が変わり始めてるにゃ！グリグリも感動だにゃ！",
-    30: "1ヶ月達成だにゃ！！全ギャンブル卒業1ヶ月、あなたはもう勝者だにゃ！",
-    50: "50日達成だにゃ！もう完全にギャンブルのない生活が板についてきたにゃ！",
-    100: "100日達成だにゃ！！！伝説級のすごさにゃ！グリグリの自慢のパートナーだにゃ！"
-  };
-
-  // 各社ごとの固定カラー（10色）
   const DEBT_COLORS = [
     '#38bdf8', '#f43f5e', '#10b981', '#f59e0b', '#a855f7',
     '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#fb923c'
@@ -1329,26 +1407,36 @@
     return {
       schedules: [],
       debts: debts,
-      debtHistory: [], // { month: '2026-12', balances: [n0..n9], total: sum }
-      savedGamble: [], // { id, date, amount, note }
-      allocations: {}, // { '2026-12': [{ id, name, amount, done }] }
-      salaryTemplate: [] // [{ name, amount }]
+      debtHistory: [],
+      allocations: {},
+      salaryTemplate: []
+    };
+  }
+
+  function createDefaultNgData() {
+    return {
+      startTime: new Date().toISOString(),
+      bestRecordMs: 0,
+      diaries: [], // { id, date, text }
+      slipDates: [] // ['2026-12-20', ...]
     };
   }
 
   let data = loadData();
+  let ngData = loadNgData();
+
   let currentYear = new Date().getFullYear();
-  let currentMonth = new Date().getMonth() + 1; // 1-12
+  let currentMonth = new Date().getMonth() + 1;
+  let ngYear = new Date().getFullYear();
+  let ngMonth = new Date().getMonth() + 1;
   let allocYear = new Date().getFullYear();
-  let allocMonth = new Date().getMonth() + 1; // 1-12
+  let allocMonth = new Date().getMonth() + 1;
+
   let editingScheduleId = null;
-  let editingSavedId = null;
   let editingAllocId = null;
   let draftTemplateRows = [];
   let selectedDateStr = null;
   let debtChart = null;
-  let banStartTime = null;
-  let banBestRecordMs = 0;
   let lineCopyTimer = null;
 
   function loadData() {
@@ -1377,12 +1465,39 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }
 
+  function loadNgData() {
+    try {
+      const raw = localStorage.getItem(NG_STORAGE_KEY);
+      if (!raw) {
+        const legacyStart = localStorage.getItem('gamble_ban_start_time');
+        const legacyBest = localStorage.getItem('gamble_ban_best_record');
+        const def = createDefaultNgData();
+        if (legacyStart) def.startTime = legacyStart;
+        if (legacyBest) def.bestRecordMs = parseInt(legacyBest, 10) || 0;
+        return def;
+      }
+      const parsed = JSON.parse(raw);
+      return { ...createDefaultNgData(), ...parsed };
+    } catch (e) {
+      return createDefaultNgData();
+    }
+  }
+
+  function saveNgData() {
+    localStorage.setItem(NG_STORAGE_KEY, JSON.stringify(ngData));
+  }
+
   function yen(num) {
     return '¥' + Number(num || 0).toLocaleString('ja-JP');
   }
 
   function pad(n) {
     return String(n).padStart(2, '0');
+  }
+
+  function getTodayStr() {
+    const t = new Date();
+    return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
   }
 
   function getCurrentMonthStr() {
@@ -1401,14 +1516,8 @@
   }
 
   function triggerMascotTap() {
-    const activeTab = document.querySelector('nav.bottom-nav button.active')?.dataset.tab;
-    if (activeTab === 'saved') {
-      const quote = banPraiseQuotes[Math.floor(Math.random() * banPraiseQuotes.length)];
-      setMascot('happy', quote);
-    } else {
-      const quote = banPraiseQuotes[Math.floor(Math.random() * banPraiseQuotes.length)];
-      setMascot('normal', quote);
-    }
+    const quote = banPraiseQuotes[Math.floor(Math.random() * banPraiseQuotes.length)];
+    setMascot('normal', quote);
   }
 
   function switchTab(tab) {
@@ -1418,32 +1527,210 @@
       btn.classList.toggle('active', btn.dataset.tab === tab);
     });
 
-    if (tab === 'schedule') {
-      renderSchedule();
-      checkScheduleMascot();
-    } else if (tab === 'debts') {
-      renderDebtInputs();
-      setMascot('commander', '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！解放まであと少しだにゃ！');
-    } else if (tab === 'graph') {
-      renderChart();
-      renderHistory();
-      setMascot('guide', '各社ごとの折れ線グラフだにゃ。少しずつ下がるのを見るのが楽しみだにゃ！');
-    } else if (tab === 'saved') {
-      renderSaved();
-      updateBanTimer();
-      const diffMs = banStartTime ? Math.max(0, new Date() - banStartTime) : 0;
-      const days = Math.floor(diffMs / (1000 * 3600 * 24));
-      if (banMilestoneQuotes[days]) {
-        setMascot('clear', banMilestoneQuotes[days]);
-      } else {
-        setMascot('commander', '使わなかった資金をどんどん記録するにゃ！全ギャンブル禁止の防衛線を死守するにゃ！');
+    const headerTitle = document.getElementById('appHeaderTitle');
+    const mascotCard = document.getElementById('gciaMascotCard');
+
+    if (tab === 'home') {
+      headerTitle.textContent = 'NO GAMBLE, MY LIFE.';
+      mascotCard.style.display = 'none';
+      updateNgTimer();
+      renderNgCalendar();
+      renderNgDiaries();
+    } else {
+      headerTitle.textContent = 'G CIA';
+      mascotCard.style.display = 'flex';
+      if (tab === 'schedule') {
+        renderSchedule();
+        checkScheduleMascot();
+      } else if (tab === 'alloc') {
+        renderAllocations();
+        setMascot('commander', '給料日の資金割り振りだにゃ！テンプレ読込や項目追加で累計を確認するにゃ！');
+      } else if (tab === 'debts') {
+        renderDebtInputs();
+        setMascot('commander', '各社の残高を手入力で更新して、「グラフに記録」を押すにゃ！');
+      } else if (tab === 'graph') {
+        renderChart();
+        renderHistory();
+        setMascot('guide', '各社ごとの折れ線グラフだにゃ。少しずつ下がるのを見るのが楽しみだにゃ！');
       }
-    } else if (tab === 'alloc') {
-      renderAllocations();
-      setMascot('commander', '給料日の資金割り振りだにゃ！テンプレ読込や項目追加で累計を確認するにゃ！');
     }
   }
 
+  /* ========================================
+     ホーム（NO GAMBLE, MY LIFE.）ロジック
+     ======================================== */
+  function updateNgTimer() {
+    const start = new Date(ngData.startTime);
+    const now = new Date();
+    let diffMs = now - start;
+    if (diffMs < 0) diffMs = 0;
+
+    if (diffMs > ngData.bestRecordMs) {
+      ngData.bestRecordMs = diffMs;
+      saveNgData();
+    }
+
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('ngStreakDays').textContent = `DAY ${days}`;
+    document.getElementById('ngDays').textContent = String(days);
+    document.getElementById('ngHours').textContent = pad(hours);
+    document.getElementById('ngMinutes').textContent = pad(minutes);
+    document.getElementById('ngSeconds').textContent = pad(seconds);
+
+    const bestDays = Math.floor(ngData.bestRecordMs / (1000 * 3600 * 24));
+    const bestHours = Math.floor((ngData.bestRecordMs % (1000 * 3600 * 24)) / (1000 * 3600));
+    document.getElementById('ngBestRecord').textContent = `最高記録: ${bestDays}日 ${bestHours}時間`;
+  }
+
+  function ngTapMascot() {
+    const q = banPraiseQuotes[Math.floor(Math.random() * banPraiseQuotes.length)];
+    document.getElementById('ngSpeechBox').textContent = q;
+  }
+
+  function ngTriggerSOS() {
+    const q = banSosQuotes[Math.floor(Math.random() * banSosQuotes.length)];
+    document.getElementById('ngSpeechBox').textContent = q;
+  }
+
+  function ngResetStreak() {
+    const ok = confirm("リセットして今日から再スタートしますか？\n（今日はスリップ日としてカレンダーに記録されます）");
+    if (!ok) return;
+    const todayStr = getTodayStr();
+    if (!ngData.slipDates.includes(todayStr)) {
+      ngData.slipDates.push(todayStr);
+    }
+    ngData.startTime = new Date().toISOString();
+    saveNgData();
+    updateNgTimer();
+    renderNgCalendar();
+    document.getElementById('ngSpeechBox').textContent = '失敗は次に活かせば大丈夫。今日からまた再スタートだにゃ！';
+  }
+
+  function openNgDateModal() {
+    const modal = document.getElementById('ngDateModal');
+    const input = document.getElementById('ngStartDateInput');
+    const start = new Date(ngData.startTime);
+    const tzoffset = (new Date()).getTimezoneOffset() * 60000;
+    const localISOTime = (new Date(start - tzoffset)).toISOString().slice(0, 16);
+    input.value = localISOTime;
+    modal.style.display = 'flex';
+  }
+
+  function closeNgDateModal() {
+    document.getElementById('ngDateModal').style.display = 'none';
+  }
+
+  function saveNgStartDate() {
+    const val = document.getElementById('ngStartDateInput').value;
+    if (!val) return;
+    ngData.startTime = new Date(val).toISOString();
+    saveNgData();
+    updateNgTimer();
+    renderNgCalendar();
+    closeNgDateModal();
+    document.getElementById('ngSpeechBox').textContent = '開始日時を更新したにゃ！この調子で記録を伸ばすにゃ！';
+  }
+
+  function changeNgMonth(diff) {
+    ngMonth += diff;
+    if (ngMonth > 12) {
+      ngMonth = 1;
+      ngYear++;
+    } else if (ngMonth < 1) {
+      ngMonth = 12;
+      ngYear--;
+    }
+    renderNgCalendar();
+  }
+
+  function renderNgCalendar() {
+    document.getElementById('ngMonthLabel').textContent = `${ngYear}年${ngMonth}月`;
+    const grid = document.getElementById('ngCalendarGrid');
+    const firstDay = new Date(ngYear, ngMonth - 1, 1).getDay();
+    const daysInMonth = new Date(ngYear, ngMonth, 0).getDate();
+
+    const todayStr = getTodayStr();
+    const startObj = new Date(ngData.startTime);
+    const startDateOnly = `${startObj.getFullYear()}-${pad(startObj.getMonth() + 1)}-${pad(startObj.getDate())}`;
+
+    const cells = [];
+    for (let i = 0; i < firstDay; i++) {
+      cells.push('<div class="ng-cal-cell empty"></div>');
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateStr = `${ngYear}-${pad(ngMonth)}-${pad(day)}`;
+      const isToday = dateStr === todayStr;
+      const isPast = dateStr < todayStr;
+      const isSlip = ngData.slipDates.includes(dateStr);
+
+      let cls = 'ng-cal-cell';
+      if (isSlip) {
+        cls += ' slip';
+      } else if (isPast && dateStr >= startDateOnly) {
+        cls += ' clean';
+      }
+      if (isToday) cls += ' today';
+
+      cells.push(`<button type="button" class="${cls}" onclick="selectNgDate('${dateStr}')">${day}</button>`);
+    }
+    grid.innerHTML = cells.join('');
+  }
+
+  function selectNgDate(dateStr) {
+    document.getElementById('ngDiaryDate').value = dateStr;
+  }
+
+  function saveNgDiary() {
+    const date = document.getElementById('ngDiaryDate').value;
+    const text = document.getElementById('ngDiaryText').value.trim();
+    if (!date || !text) {
+      document.getElementById('ngSpeechBox').textContent = '日付と日記の内容を入力してね！';
+      return;
+    }
+    ngData.diaries.push({
+      id: Date.now(),
+      date,
+      text
+    });
+    saveNgData();
+    document.getElementById('ngDiaryText').value = '';
+    renderNgDiaries();
+    document.getElementById('ngSpeechBox').textContent = '日記を保存したにゃ！振り返れるのが強みにゃ！';
+  }
+
+  function deleteNgDiary(id) {
+    ngData.diaries = ngData.diaries.filter(d => d.id !== id);
+    saveNgData();
+    renderNgDiaries();
+  }
+
+  function renderNgDiaries() {
+    const wrap = document.getElementById('ngDiaryList');
+    const sorted = [...ngData.diaries].sort((a, b) => b.date.localeCompare(a.date));
+    if (sorted.length === 0) {
+      wrap.innerHTML = '<div class="empty-msg">まだ日記がありません</div>';
+      return;
+    }
+    wrap.innerHTML = sorted.map(d => `
+      <div class="item-row" style="align-items:flex-start;">
+        <div class="item-info" style="flex:1;">
+          <div class="item-meta" style="font-weight:700; color:var(--accent);">${d.date}</div>
+          <div style="font-size:0.88rem; white-space:pre-wrap; margin-top:2px;">${escapeHtml(d.text)}</div>
+        </div>
+        <button type="button" class="btn btn-danger" onclick="deleteNgDiary(${d.id})">削除</button>
+      </div>
+    `).join('');
+  }
+
+  /* ========================================
+     予定表（G CIA 収支スケジュール）
+     ======================================== */
   function changeMonth(diff) {
     currentMonth += diff;
     if (currentMonth > 12) {
@@ -1524,7 +1811,7 @@
 
   function closeScheduleEditModal() {
     editingScheduleId = null;
-    document.getElementById('scheduleEditModal').style.display = 'flex' ? 'none' : 'none';
+    document.getElementById('scheduleEditModal').style.display = 'none';
   }
 
   function saveEditedSchedule() {
@@ -1733,7 +2020,9 @@
     }).join('');
   }
 
-  // 借金10社
+  /* ========================================
+     借金10社
+     ======================================== */
   function renderDebtInputs() {
     const wrap = document.getElementById('debtInputsWrap');
     let total = 0;
@@ -1794,7 +2083,9 @@
     }
   }
 
-  // 折れ線グラフ（各社色分け）
+  /* ========================================
+     折れ線グラフ
+     ======================================== */
   function renderChart() {
     const ctx = document.getElementById('debtChart').getContext('2d');
     if (debtChart) {
@@ -1889,245 +2180,9 @@
     renderHistory();
   }
 
-  // 全ギャンブル禁止カウント
-  function initBanTimer() {
-    const storedStart = localStorage.getItem(BAN_START_KEY);
-    const storedBest = localStorage.getItem(BAN_BEST_KEY);
-
-    if (storedStart) {
-      banStartTime = new Date(storedStart);
-    } else {
-      banStartTime = new Date();
-      localStorage.setItem(BAN_START_KEY, banStartTime.toISOString());
-    }
-
-    if (storedBest) {
-      banBestRecordMs = parseInt(storedBest, 10) || 0;
-    }
-
-    updateBanTimer();
-    setInterval(updateBanTimer, 1000);
-  }
-
-  function getBanRank(days) {
-    if (days < 1) return "見習い禁ギャンブラーだにゃ！";
-    if (days < 3) return "全ギャンブルを我慢中だにゃ！";
-    if (days < 7) return "三日坊主を超えたツワモノだにゃ！";
-    if (days < 14) return "1週間突破！我慢の天才だにゃ！";
-    if (days < 30) return "鋼の意志を持つパートナーだにゃ！";
-    if (days < 60) return "1ヶ月超え！脱ギャンブルマスターにゃ！";
-    if (days < 100) return "ギャンブルなんて過去の遺物だにゃ！";
-    return "伝説のグリグリの相棒だにゃ！";
-  }
-
-  function updateBanTimer() {
-    if (!banStartTime) return;
-
-    const now = new Date();
-    let diffMs = now - banStartTime;
-    if (diffMs < 0) diffMs = 0;
-
-    if (diffMs > banBestRecordMs) {
-      banBestRecordMs = diffMs;
-      localStorage.setItem(BAN_BEST_KEY, String(banBestRecordMs));
-    }
-
-    const totalSeconds = Math.floor(diffMs / 1000);
-    const days = Math.floor(totalSeconds / (3600 * 24));
-    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    document.getElementById('banDays').textContent = String(days);
-    document.getElementById('banHours').textContent = pad(hours);
-    document.getElementById('banMinutes').textContent = pad(minutes);
-    document.getElementById('banSeconds').textContent = pad(seconds);
-
-    document.getElementById('banRankBadge').textContent = getBanRank(days);
-
-    const bestDays = Math.floor(banBestRecordMs / (1000 * 3600 * 24));
-    const bestHours = Math.floor((banBestRecordMs % (1000 * 3600 * 24)) / (1000 * 3600));
-    document.getElementById('banBestRecord').textContent = `最高記録: ${bestDays}日 ${bestHours}時間`;
-  }
-
-  function triggerBanSOS() {
-    const randomSOS = banSosQuotes[Math.floor(Math.random() * banSosQuotes.length)];
-    setMascot('warn', randomSOS);
-  }
-
-  function triggerBanReset() {
-    const ok = confirm("ギャンブル、やっちゃったにゃ？\n嘘をつかずにリセットして、またグリグリと一緒に今日から出直すにゃ？");
-    if (ok) {
-      banStartTime = new Date();
-      localStorage.setItem(BAN_START_KEY, banStartTime.toISOString());
-      updateBanTimer();
-      setMascot('guide', '大丈夫にゃ！失敗は次に活かせばいいにゃ。気を取り直して、今日からまた再スタートだにゃ！');
-    }
-  }
-
-  function openBanDateModal() {
-    const modal = document.getElementById('banDateModal');
-    const input = document.getElementById('banStartDateInput');
-    if (banStartTime) {
-      const tzoffset = (new Date()).getTimezoneOffset() * 60000;
-      const localISOTime = (new Date(banStartTime - tzoffset)).toISOString().slice(0, -1);
-      input.value = localISOTime.substring(0, 16);
-    }
-    modal.style.display = 'flex';
-  }
-
-  function closeBanDateModal() {
-    document.getElementById('banDateModal').style.display = 'none';
-  }
-
-  function saveBanStartDate() {
-    const input = document.getElementById('banStartDateInput').value;
-    if (!input) return;
-    banStartTime = new Date(input);
-    localStorage.setItem(BAN_START_KEY, banStartTime.toISOString());
-    updateBanTimer();
-    closeBanDateModal();
-    setMascot('happy', '開始日時を更新したにゃ！この調子で記録を伸ばすにゃ！');
-  }
-
-  // 使わなかったギャンブル資金
-  function addSaved() {
-    const date = document.getElementById('savedDate').value;
-    const amount = Number(document.getElementById('savedAmount').value);
-    const note = document.getElementById('savedNote').value.trim() || 'ギャンブル資金を温存';
-
-    if (!date || !amount || amount <= 0) {
-      setMascot('guide', '日付と守れた金額を入力してほしいにゃ！');
-      return;
-    }
-
-    if (editingSavedId !== null) {
-      const target = data.savedGamble.find(s => s.id === editingSavedId);
-      if (target) {
-        target.date = date;
-        target.amount = amount;
-        target.note = note;
-      }
-      editingSavedId = null;
-      document.getElementById('savedFormTitle').textContent = '使わなかったギャンブル資金';
-      document.getElementById('savedSubmitBtn').textContent = '守れた資金を記録';
-      document.getElementById('savedCancelEditBtn').style.display = 'none';
-      document.getElementById('savedAmount').value = '';
-      document.getElementById('savedNote').value = '';
-      saveData();
-      renderSaved();
-      setMascot('happy', `「${note}」の記録を更新したにゃ！確認しておくにゃ！`);
-      return;
-    }
-
-    data.savedGamble.push({
-      id: Date.now(),
-      date,
-      amount,
-      note
-    });
-    saveData();
-    document.getElementById('savedAmount').value = '';
-    document.getElementById('savedNote').value = '';
-    renderSaved();
-    setMascot('clear', `${yen(amount)} を守れたにゃ！本当にえらいにゃ、この調子だにゃ！`);
-  }
-
-  function startEditSaved(id) {
-    const item = data.savedGamble.find(s => s.id === id);
-    if (!item) return;
-    editingSavedId = id;
-    document.getElementById('editSavedDate').value = item.date;
-    document.getElementById('editSavedAmount').value = item.amount;
-    document.getElementById('editSavedNote').value = item.note;
-    document.getElementById('savedEditModal').style.display = 'flex';
-    setMascot('normal', `「${item.note}」を編集中だにゃ。直したら保存を押すにゃ！`);
-  }
-
-  function closeSavedEditModal() {
-    editingSavedId = null;
-    document.getElementById('savedEditModal').style.display = 'none';
-  }
-
-  function saveEditedSaved() {
-    if (editingSavedId === null) return;
-    const date = document.getElementById('editSavedDate').value;
-    const amount = Number(document.getElementById('editSavedAmount').value);
-    const note = document.getElementById('editSavedNote').value.trim() || 'ギャンブル資金を温存';
-
-    if (!date || !amount || amount <= 0) {
-      setMascot('guide', '日付と守れた金額を入力してほしいにゃ！');
-      return;
-    }
-
-    const target = data.savedGamble.find(s => s.id === editingSavedId);
-    if (target) {
-      target.date = date;
-      target.amount = amount;
-      target.note = note;
-    }
-
-    saveData();
-    closeSavedEditModal();
-    renderSaved();
-    setMascot('happy', `「${note}」の記録を更新したにゃ！確認しておくにゃ！`);
-  }
-
-  function cancelEditSaved() {
-    editingSavedId = null;
-    document.getElementById('savedFormTitle').textContent = '使わなかったギャンブル資金';
-    document.getElementById('savedSubmitBtn').textContent = '守れた資金を記録';
-    document.getElementById('savedCancelEditBtn').style.display = 'none';
-    document.getElementById('savedAmount').value = '';
-    document.getElementById('savedNote').value = '';
-  }
-
-  function deleteSaved(id) {
-    if (editingSavedId === id) {
-      cancelEditSaved();
-    }
-    data.savedGamble = data.savedGamble.filter(s => s.id !== id);
-    saveData();
-    renderSaved();
-  }
-
-  function renderSaved() {
-    const mStr = getCurrentMonthStr();
-    let monthTotal = 0;
-    let allTotal = 0;
-
-    const sorted = [...data.savedGamble].sort((a, b) => b.date.localeCompare(a.date));
-    sorted.forEach(s => {
-      allTotal += Number(s.amount || 0);
-      if (s.date.startsWith(mStr)) monthTotal += Number(s.amount || 0);
-    });
-
-    document.getElementById('savedMonthTotal').textContent = yen(monthTotal);
-    document.getElementById('savedAllTotal').textContent = yen(allTotal);
-
-    const wrap = document.getElementById('savedList');
-    if (sorted.length === 0) {
-      wrap.innerHTML = '<div class="empty-msg">まだ記録がありません</div>';
-      return;
-    }
-    wrap.innerHTML = sorted.map(s => `
-      <div class="item-row">
-        <div class="item-info">
-          <div class="item-title">${escapeHtml(s.note)}</div>
-          <div class="item-meta">${s.date}</div>
-        </div>
-        <div class="item-right">
-          <div class="item-amount income">+${yen(s.amount)}</div>
-          <div class="item-actions">
-            <button type="button" class="btn-mini" onclick="startEditSaved(${s.id})">編集</button>
-            <button type="button" class="btn btn-danger" onclick="deleteSaved(${s.id})">削除</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // 給料日割り振り
+  /* ========================================
+     給料日割り振り
+     ======================================== */
   function changeAllocMonth(diff) {
     allocMonth += diff;
     if (allocMonth > 12) {
@@ -2380,18 +2435,12 @@
       navigator.clipboard.writeText(text).then(() => {
         onSuccess();
       }).catch(() => {
-        if (fallbackCopy()) {
-          onSuccess();
-        } else {
-          onFail();
-        }
+        if (fallbackCopy()) onSuccess();
+        else onFail();
       });
     } else {
-      if (fallbackCopy()) {
-        onSuccess();
-      } else {
-        onFail();
-      }
+      if (fallbackCopy()) onSuccess();
+      else onFail();
     }
   }
 
@@ -2436,19 +2485,25 @@
     document.getElementById('allocTotalDisplay').textContent = yen(running);
   }
 
-  // バックアップ
-  function exportData() {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  /* ========================================
+     バックアップ（G CIA + NO GAMBLE 両対応）
+     ======================================== */
+  function exportAllData() {
+    const payload = {
+      ...data,
+      noGambleData: ngData
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `money-tracker-backup-${getCurrentMonthStr()}.json`;
+    a.download = `nogamble-gcia-backup-${getCurrentMonthStr()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setMascot('happy', 'バックアップファイルを保存したにゃ！これで安心だにゃ！');
+    setMascot('happy', '全体のバックアップファイルを保存したにゃ！これで安心だにゃ！');
   }
 
-  function importData(e) {
+  function importAllData(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -2464,10 +2519,20 @@
           salaryTemplate: Array.isArray(parsed.salaryTemplate) ? parsed.salaryTemplate : []
         };
         saveData();
+
+        if (parsed.noGambleData && typeof parsed.noGambleData === 'object') {
+          ngData = { ...createDefaultNgData(), ...parsed.noGambleData };
+          saveNgData();
+        }
+
+        updateNgTimer();
+        renderNgCalendar();
+        renderNgDiaries();
         renderSchedule();
         renderDebtInputs();
-        renderSaved();
         renderAllocations();
+        renderChart();
+        renderHistory();
         setMascot('happy', 'バックアップから復元できたにゃ！');
       } catch (err) {
         setMascot('guide', 'ファイル形式が違うみたいだにゃ。JSONファイルを選んでほしいにゃ！');
@@ -2486,18 +2551,18 @@
 
   // 初期化
   (function init() {
-    const today = new Date();
-    const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+    const todayStr = getTodayStr();
+    document.getElementById('ngDiaryDate').value = todayStr;
     document.getElementById('schDate').value = todayStr;
-    document.getElementById('savedDate').value = todayStr;
-    document.getElementById('snapshotMonth').value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}`;
+    document.getElementById('snapshotMonth').value = `${new Date().getFullYear()}-${pad(new Date().getMonth() + 1)}`;
 
-    initBanTimer();
+    updateNgTimer();
+    setInterval(updateNgTimer, 1000);
+    renderNgCalendar();
+    renderNgDiaries();
     renderSchedule();
     renderDebtInputs();
-    renderSaved();
     renderAllocations();
-    checkScheduleMascot();
   })();
 </script>
 </body>
