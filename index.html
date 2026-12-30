@@ -1997,7 +1997,7 @@
   }
 
   function ngResetStreak() {
-    const ok = confirm('リセットしますがよろしいですか？にゃ');
+    const ok = confirm('本当にリセットするにゃ？開始日とカウントがDAY 1に戻るにゃ。');
     if (!ok) return;
     const todayStr = getTodayStr();
     if (!ngData.slipDates.includes(todayStr)) ngData.slipDates.push(todayStr);
@@ -2007,7 +2007,7 @@
     saveNgData();
     updateNgTimer();
     renderNgCalendar();
-    document.getElementById('ngSpeechBox').textContent = '感情は捨てていい。観測結果だけ残すにゃ。';
+    document.getElementById('ngSpeechBox').textContent = 'リセット記録を残したにゃ。感情は捨てて、次の1日を積むにゃ。';
   }
 
   function openNgSettingsModal() {
