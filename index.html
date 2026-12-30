@@ -1468,14 +1468,14 @@
   </div>
 </div>
 
-<!-- 設定モーダル（開始日時・バックアップ） -->
+<!-- 設定モーダル（開始日・バックアップ） -->
 <div class="modal" id="ngSettingsModal">
   <div class="modal-content">
     <div class="modal-title">設定・バックアップ</div>
     <div style="margin-bottom:12px;">
-      <label class="field-label" for="ngStartDateInput">禁ギャンブル開始日時</label>
-      <input type="datetime-local" id="ngStartDateInput">
-      <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="saveNgStartDate()">開始日時を保存</button>
+      <label class="field-label" for="ngStartDateInput">禁ギャンブル開始日</label>
+      <input type="date" id="ngStartDateInput">
+      <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="saveNgStartDate()">開始日を保存</button>
     </div>
     <div class="backup-row" style="margin-bottom:12px;">
       <button type="button" class="btn btn-secondary" onclick="exportAllData()">JSONで保存</button>
@@ -1997,7 +1997,7 @@
   }
 
   function ngResetStreak() {
-    const ok = confirm('リセットして今日から再スタートしますか？\n（今日はスリップ日としてカレンダーに記録されます）');
+    const ok = confirm('リセットしますがよろしいですか？にゃ');
     if (!ok) return;
     const todayStr = getTodayStr();
     if (!ngData.slipDates.includes(todayStr)) ngData.slipDates.push(todayStr);
@@ -2012,8 +2012,7 @@
 
   function openNgSettingsModal() {
     const start = new Date(ngData.startTime);
-    const tzoffset = (new Date()).getTimezoneOffset() * 60000;
-    document.getElementById('ngStartDateInput').value = (new Date(start - tzoffset)).toISOString().slice(0, 16);
+    document.getElementById('ngStartDateInput').value = formatDateStr(start);
     document.getElementById('ngSettingsModal').style.display = 'flex';
   }
 
@@ -2024,7 +2023,8 @@
   function saveNgStartDate() {
     const val = document.getElementById('ngStartDateInput').value;
     if (!val) return;
-    ngData.startTime = new Date(val).toISOString();
+    const [y, m, d] = val.split('-').map(Number);
+    ngData.startTime = new Date(y, m - 1, d, 0, 0, 0, 0).toISOString();
     saveNgData();
     updateNgTimer();
     renderNgCalendar();
