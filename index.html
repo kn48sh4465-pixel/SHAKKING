@@ -1230,7 +1230,7 @@
       </div>
       <div class="ng-hero-body">
         <div>
-          <div class="ng-day-big" id="ngStreakDays">DAY 0</div>
+          <div class="ng-day-big" id="ngStreakDays">DAY 1</div>
           <div class="ng-start-info" id="ngStartDateLabel">開始日：2026年12月29日 (火)</div>
           <div class="ng-status-chip" id="ngStatusChip">MODE: CALM</div>
         </div>
@@ -1271,7 +1271,7 @@
       <div class="card-title">今日の日記を書く</div>
       <div class="ng-diary-meta">
         <span class="ng-meta-pill" id="ngTodayLabel">2026年12月29日 (火)</span>
-        <span class="ng-meta-pill" id="ngDayCounterPill">0日目</span>
+        <span class="ng-meta-pill" id="ngDayCounterPill">1日目</span>
       </div>
       <div class="form-grid" style="grid-template-columns:1fr;">
         <div>
@@ -1697,7 +1697,7 @@
     'ギャンブルの誘惑に負けるなにゃ。ここで踏みとどまるにゃ。',
     '一発逆転なんてないにゃ。今日は絶対に賭けるなにゃ。',
     'ふざけるなにゃ、ギャンブルの誘惑に負けるなにゃ。画面を閉じろにゃ。',
-    'ここで賭けたらDAY 0だにゃ。誘惑に負けるなにゃ。'
+    'ここで賭けたらリセットだにゃ。誘惑に負けるなにゃ。'
   ];
 
   const WARN_MONDAY_QUOTES = [
@@ -1976,7 +1976,7 @@
 
     const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
     const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const days = Math.max(0, Math.round((nowMidnight - startMidnight) / (24 * 3600 * 1000)));
+    const days = Math.max(1, Math.round((nowMidnight - startMidnight) / (24 * 3600 * 1000)) + 1);
 
     document.getElementById('ngStreakDays').textContent = `DAY ${days}`;
     document.getElementById('ngStartDateLabel').textContent = `開始日：${formatJpDateWithWeekday(start)}`;
@@ -2075,8 +2075,8 @@
   function getMilestoneDayForDate(dateObj, startDateObj) {
     const startMidnight = new Date(startDateObj.getFullYear(), startDateObj.getMonth(), startDateObj.getDate());
     const curMidnight = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-    const diffDays = Math.round((curMidnight - startMidnight) / (24 * 3600 * 1000));
-    if (diffDays > 0 && diffDays % 30 === 0) return diffDays;
+    const dayNumber = Math.round((curMidnight - startMidnight) / (24 * 3600 * 1000)) + 1;
+    if (dayNumber > 0 && dayNumber % 30 === 0) return dayNumber;
     return null;
   }
 
